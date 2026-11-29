@@ -50,6 +50,6 @@
 .dark-mode {
     .logos__image {
         // the logos are grayscale, so inverting keeps their tones
-        filter: invert(1) brightness(1.15) contrast(0.88);
+        filter: invert(1) contrast(0.88);
     }
 }
