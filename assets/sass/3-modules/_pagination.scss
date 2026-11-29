@@ -37,10 +37,11 @@
         }
     }
 
-    /* Ink on the yellow fill in both themes (12:1). Chalk would be 1.37:1. */
+    /* Current page: the neutral fill the nav marker uses (Ink in light,
+       Chalk in dark). Yellow is reserved for hover, never at rest. */
     .active-link {
-        color: var(--dark);
-        background: var(--brand-color);
+        color: var(--background-color);
+        background: var(--nav-current-color);
         font-weight: 600;
     }
 
