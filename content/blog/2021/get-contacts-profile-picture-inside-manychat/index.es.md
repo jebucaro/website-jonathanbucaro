@@ -47,7 +47,7 @@ EN NINGÚN CASO JONATHAN BÚCARO SERÁ RESPONSABLE ANTE TI O ANTE TERCEROS POR D
 
 ## Política de privacidad
 
-La «Monet App» no rastrea datos. Es un puente o una interfaz para que tus flows de ManyChat consuman la API de ManyChat.
+La «Monet App» no rastrea datos. Es una interfaz que tus flows de ManyChat usan para llamar a la API de ManyChat.
 
 ---
 

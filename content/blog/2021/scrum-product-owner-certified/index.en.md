@@ -8,7 +8,7 @@ description: 'My second Scrum certification. I have been accredited as Scrum Pro
 slug: 'scrum-product-owner-certified'
 ---
 
-I'm really happy to kick off 2021 with the Scrum Product Owner Certified accreditation endorsed by Scrumstudy. Still January, right?
+I started 2021 with the Scrum Product Owner Certified accreditation, endorsed by SCRUMstudy. It's still January, right?
 
 {{< gallery caption="SPOC - SCRUMstudy" >}}
 {{< gallery-image src="images/badge-SPOC.webp" alt="SCRUMstudy badge for the Scrum Product Owner Certified certification" >}}
@@ -24,16 +24,15 @@ At the time of writing, I work as a Senior Development Engineer, and I can see t
 
 ## Benefits
 
-1. **Expansion of professional opportunities**: Increases job opportunities and the potential for a higher salary due to the additional credential.
+1. More job opportunities and a higher salary potential, thanks to the additional credential.
+2. Broader knowledge of Scrum, which helps with project management.
+3. The skills to maximize product value and align the team's work with business goals.
+4. Better team collaboration, because everyone understands the project goals and their role in reaching them.
+5. Less project complexity and a higher success rate.
+6. A visible commitment to professional growth, which makes you more attractive to employers.
+7. Chances to meet other professionals in seminars and training classes.
 
-2. **Improvement of skills and knowledge**: Provides comprehensive knowledge of Scrum methodologies, enhancing project management skills.
-3. **Better product management**: Equips you with the necessary skills to maximize product value and align the team’s efforts with business objectives.
-4. **Improved team collaboration**: Boosts productivity by ensuring everyone understands the project goals and their role in achieving them.
-5. **Increased project success rate**: Helps reduce project complexity and increases the success rate.
-6. **Professional development**: Demonstrates your commitment to professional growth, making you more attractive to employers.
-7. **Networking opportunities**: Offers chances to connect with other professionals in the field during seminars and training classes.
+## Potential drawbacks
 
-## Potential Drawbacks
-
-1. **Shift away from technical skills**: Acting as a Product Owner may distract a senior developer from their primary focus, which is software development.
-2. **Role conflicts**: There may be role conflicts if a senior developer is also acting as the Product Owner, since these roles have different responsibilities.
+1. A Product Owner role can pull a senior developer away from software development, their primary focus.
+2. A senior developer who is also the Product Owner may face role conflicts, since the two roles have different responsibilities.

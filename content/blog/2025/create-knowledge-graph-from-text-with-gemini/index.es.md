@@ -6,7 +6,7 @@ lastmod: 2026-09-22T19:31:23-06:00
 image: 'images/cover.png'
 tags: [python, ai-tools, gemini]
 draft: false
-description: 'Aprende a crear un sistema de extracción de grafos de conocimiento usando Gemini de Google. Convierte texto no estructurado en redes visuales de conocimiento conectado con Python y Streamlit'
+description: 'Nodus es una app pequeña en Streamlit que convierte texto en un grafo de conocimiento llamando directo a la API de Gemini, sin ningún framework de por medio.'
 ---
 
 En junio de 2025 vi el video de Thu Vu sobre cómo convertir texto en un grafo de conocimiento con GPT-4 y el `LLMGraphTransformer` de LangChain. Era muy poco código, y me quedé con la curiosidad de qué hacía realmente esa llamada. Me emocioné un poco, y terminé armando Nodus, una app pequeña en Streamlit que hace la misma extracción directo contra la API de Gemini, sin ningún framework de por medio.
@@ -20,11 +20,11 @@ Te devuelve esto:
 - **Entidades**: Sarah (persona), TechCorp (organización), San Francisco (ubicación), Michael (persona), VP of Engineering (ocupación)
 - **Relaciones**: Sarah WORKS_AT TechCorp, TechCorp LOCATED_IN San Francisco, Sarah REPORTS_TO Michael, Michael HAS_ROLE VP of Engineering
 
-{{< gallery caption="Un grafo de conocimiento de ejemplo que muestra agrupación de entidades y redes de relaciones. Nota cómo los conceptos conectados se agrupan de forma natural." >}}
+{{< gallery caption="Un grafo de conocimiento de ejemplo que muestra agrupación de entidades y redes de relaciones. Nota cómo se agrupan los conceptos conectados." >}}
 {{< gallery-image src="images/nodus-knowledge-graph.png" alt="Nodus tab showing a knowledge graph created by extracting the entities and relationships from the input text." >}}
 {{< /gallery >}}
 
-Con una oración es un juguete. Con una hora de transcripción de reuniones, es la diferencia entre ponerte a buscar quién mencionó la fecha de entrega y simplemente verlo en el mapa.
+Con una oración es un juguete. Con una hora de transcripción de reuniones, puedes ver quién mencionó la fecha de entrega en vez de ponerte a buscarlo.
 
 ## Córrelo en tu máquina
 
@@ -121,13 +121,13 @@ class ExtractionResult(BaseModel):
     knowledge_graph: KnowledgeGraph
 ```
 
-Ese esquema es el contrato con el modelo, y es la mayor parte del truco. El resumen y el grafo son dos llamadas que corren en paralelo sobre el texto original. Si quieres una vista de más alto nivel puedes armar el grafo desde el resumen, pero pierdes casi todo el detalle y son dos llamadas una tras otra. También hay un nivel de razonamiento (el default, bajo, medio o alto) para textos más complicados.
+Ese esquema le dice al modelo exactamente qué devolver, y hace la mayor parte del trabajo. El resumen y el grafo son dos llamadas que corren en paralelo sobre el texto original. Si quieres una vista de más alto nivel puedes armar el grafo desde el resumen, pero pierdes casi todo el detalle y son dos llamadas una tras otra. También hay un nivel de razonamiento (el default, bajo, medio o alto) para textos más complicados.
 
 Lo demás son reglas en el prompt, y cualquier cambio pequeño ahí se nota en la calidad. Los IDs de los nodos son semánticos y en minúsculas (`sarah`, no `person_1`), los tipos de relación van en mayúsculas (`WORKS_AT`) y la correferencia es explícita para que "Michael" y "he" terminen siendo el mismo nodo. Lo que más me sirvió fueron los IDs semánticos: cuando una extracción sale mal, `sarah` te dice mucho más que `person_1`. Prueba tus prompts con distintos tipos de texto antes de confiar en ellos.
 
 Aun con prompts estrictos, a veces el modelo devuelve una relación que apunta a un nodo que nunca definió, o lo escribe un poco distinto. En vez de botar esas aristas sin decir nada, un paso de reparación busca una coincidencia exacta, luego una normalizada y luego una difusa con un umbral alto, y si nada encaja crea un nodo temporal para que la arista no se pierda. La interfaz te dice qué reparó. El grafo además elimina relaciones duplicadas, tanto las copias exactas como las que tienen el mismo origen, tipo y destino con IDs distintos.
 
-El texto de entrada no es de confianza, entonces Nodus lo envuelve en delimitadores y le dice al modelo que lo trate como datos, no como instrucciones. Es una primera línea de defensa contra la inyección de prompts, no una garantía. Toma en consideración que la Interactions API no expone los filtros de seguridad ajustables, así que solo aplican las protecciones base que Gemini siempre tiene activas.
+El texto de entrada no es de confianza, entonces Nodus lo envuelve en delimitadores y le dice al modelo que lo trate como datos, no como instrucciones. Esto reduce el riesgo de inyección de prompts, pero no lo evita. Toma en consideración que la Interactions API no expone los filtros de seguridad ajustables, así que solo aplican las protecciones base que Gemini siempre tiene activas.
 
 El grafo lo dibuja PyVis con un layout ForceAtlas2, así que los nodos conectados se juntan solos, y cada tipo de nodo tiene un color fijo para que se vea igual en todos los grafos.
 

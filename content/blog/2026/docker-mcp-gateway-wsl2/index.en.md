@@ -10,7 +10,7 @@ tags: [windows, wsl, ai-tools]
 
 What I missed most after moving from Docker Desktop to Docker Engine was Docker's {{< extlink href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/get-started/" >}}MCP Gateway{{< /extlink >}}. I assumed it only shipped with Desktop, which I no longer use (I explained why in my [1Password post](/blog/use-1password-in-windows-with-wsl2-dev-containers/)). And it was exactly what I wanted: my agents' MCP servers running in isolated containers, without my GitHub token sitting in plain text in some config file. To my surprise, the gateway is an open source plugin for the Docker CLI, and Docker Engine inside WSL2 runs it fine.
 
-A few guides I found had commands that didn't work for me, so this is the setup that did. Claude Code talks to the gateway, and the gateway gets the GitHub token from **1Password** through an account that can't see the rest of my vaults. I tested it with Docker Engine 29.10 and `docker mcp` v0.44.3.
+A few guides I found had commands that didn't work for me, so this is the setup that did. Claude Code talks to the gateway, and the gateway gets the GitHub token from 1Password through an account that can't see the rest of my vaults. I tested it with Docker Engine 29.10 and `docker mcp` v0.44.3.
 
 {{< figure-dynamic
     light-src="images/docker-mcp-gateway-architecture-light.svg"
@@ -109,7 +109,7 @@ xxxxxxxxxxxxxxxxxxxxxxxxxx    AI Agents
 Only AI Agents should show up.
 
 {{< callout important >}}
-Without `WSLENV=...`, the same command listed every vault in my account. `op.exe` never got the token and quietly fell back to the desktop app integration. The `/w` makes the variable pass from WSL to Windows only.
+Without `WSLENV=...`, the same command listed every vault in my account. `op.exe` never got the token and fell back to the desktop app integration without any warning. The `/w` makes the variable pass from WSL to Windows only.
 {{< /callout >}}
 
 ```text
@@ -156,10 +156,10 @@ exec docker mcp gateway run \
 
 `DOCKER_MCP_IN_CONTAINER=1` tells the gateway it isn't running under Docker Desktop. Without it, `gateway run` starts no servers and lists 0 tools, also without an error.
 
-The gateway reads `--secrets` once at startup, so a process substitution is enough and the GitHub token never touches the disk. The script also unsets the service account token before starting the gateway, which keeps it away from the gateway and its containers. I added the `</dev/null` after my first try with Claude Code hung for 30 seconds and gave up, because `op.exe` was inheriting the stdin Claude Code uses to talk to the gateway and swallowed the first message.
+The gateway reads `--secrets` once at startup, so a process substitution is enough and the GitHub token never touches the disk. The script also unsets the service account token before starting the gateway, which keeps it away from the gateway and its containers. I added the `</dev/null` after my first try with Claude Code hung for 30 seconds and gave up, because `op.exe` was inheriting the stdin Claude Code uses to talk to the gateway and consumed the first message.
 
 {{< callout warning >}}
-The gateway doesn't complain when it can't read a secrets file. It just starts without the secret, which is why the wrapper checks that the token isn't empty.
+The gateway doesn't report an error when it can't read a secrets file. It starts without the secret, which is why the wrapper checks that the token isn't empty.
 {{< /callout >}}
 
 I also skip `--watch`. `<(...)` is a pipe that looks like a file (something like `/dev/fd/63`), and it can only be read once. When `--watch` reloads the configuration, the gateway reads that path again, finds it empty and starts the servers without the token, again without a warning.
@@ -261,7 +261,7 @@ If the agent reads an issue or README with hidden instructions (prompt injection
 | `--block-secrets`                          | Secrets showing up in tool calls and responses             | `docker inspect` on the container shows the token      |
 | `--tools` and read-only mode               | Which GitHub tools the agent can call                      | A prompt injection can still use the allowed tools     |
 
-If something leaks, what's exposed is a fine-grained token that expires and read access to a vault that only holds the agent's tokens. The token's permissions set the ceiling, and you can lower it with the gateway's `--tools` flag or the GitHub server's read-only mode.
+If something leaks, what's exposed is a fine-grained token that expires and read access to a vault that only holds the agent's tokens. The token's permissions limit the damage, and you can narrow them further with the gateway's `--tools` flag or the GitHub server's read-only mode.
 
 The service account lasts 90 days and the GitHub tokens last as long as you set, so give them a short expiry and rotate them now and then.
 

@@ -6,7 +6,7 @@ lastmod: 2026-09-22T19:31:23-06:00
 image: 'images/cover.png'
 tags: [python, ai-tools, gemini]
 draft: false
-description: "Learn how to build a knowledge graph extraction system using Google's Gemini AI. Transform unstructured text into visual, connected knowledge networks with Python and Streamlit"
+description: 'Nodus is a small Streamlit app that turns text into a knowledge graph by calling the Gemini API directly, with no framework in between.'
 ---
 
 In June 2025 I watched Thu Vu's video on turning text into a knowledge graph with GPT-4 and LangChain's `LLMGraphTransformer`. It took very little code, and I wanted to understand what that one call was actually doing. I got a bit carried away, and it ended up as Nodus, a small Streamlit app that does the same extraction straight against the Gemini API, with no framework in between.
@@ -20,11 +20,11 @@ And you get this back:
 - **Entities**: Sarah (person), TechCorp (organization), San Francisco (location), Michael (person), VP of Engineering (occupation)
 - **Relationships**: Sarah WORKS_AT TechCorp, TechCorp LOCATED_IN San Francisco, Sarah REPORTS_TO Michael, Michael HAS_ROLE VP of Engineering
 
-{{< gallery caption="A sample knowledge graph showing entity clustering and relationship networks. Notice how connected concepts naturally group together." >}}
+{{< gallery caption="A sample knowledge graph showing entity clustering and relationship networks. Notice how connected concepts group together." >}}
 {{< gallery-image src="images/nodus-knowledge-graph.png" alt="Nodus tab showing a knowledge graph created by extracting the entities and relationships from the input text." >}}
 {{< /gallery >}}
 
-With one sentence that's a toy. With an hour of meeting transcripts, it's the difference between searching for who mentioned a deadline and just looking at the map.
+With one sentence that's a toy. With an hour of meeting transcripts, you can see who mentioned a deadline instead of searching for it.
 
 ## Run it locally
 
@@ -121,13 +121,13 @@ class ExtractionResult(BaseModel):
     knowledge_graph: KnowledgeGraph
 ```
 
-That schema is the contract with the model, and it's most of the trick. The summary and the graph are two calls that run in parallel over the original text. You can build the graph from the summary instead for a higher-level view, but you lose most of the detail and it costs two sequential calls. There's also a thinking level (default, low, medium, high) for harder text.
+That schema tells the model exactly what to return, and it does most of the work. The summary and the graph are two calls that run in parallel over the original text. You can build the graph from the summary instead for a higher-level view, but you lose most of the detail and it costs two sequential calls. There's also a thinking level (default, low, medium, high) for harder text.
 
 The rest is prompt rules, and small changes to them made a big difference in quality. Node IDs are semantic and lowercase (`sarah`, not `person_1`), relationship types are uppercase (`WORKS_AT`), and coreference is explicit so "Michael" and "he" end up as the same node. The semantic IDs paid off the most: when an extraction goes wrong, `sarah` tells you a lot more than `person_1`. Test your prompts with different kinds of text before you trust them.
 
 Even with strict prompts, the model sometimes returns a relationship pointing at a node it never defined, or spells it slightly differently. Instead of silently dropping those edges, a repair pass tries an exact match, then a normalized match, then a fuzzy match with a high cutoff, and if nothing fits it creates a placeholder node so the edge survives. The UI tells you what it repaired. The graph also deduplicates relationships, both exact copies and the same source, type, and target with different IDs.
 
-The input text is untrusted, so Nodus wraps it in delimiters and tells the model to treat it as data, not instructions. It's a first line of defense against prompt injection, not a guarantee. One caveat: the Interactions API doesn't expose the adjustable safety filters, so only Gemini's always-on core protections apply.
+The input text is untrusted, so Nodus wraps it in delimiters and tells the model to treat it as data, not instructions. This reduces the risk of prompt injection, but it does not prevent it. One caveat: the Interactions API doesn't expose the adjustable safety filters, so only Gemini's always-on core protections apply.
 
 For the graph itself, PyVis renders it with a ForceAtlas2 layout, so connected nodes cluster together, and node types hash to a fixed color so the same type looks the same in every graph.
 

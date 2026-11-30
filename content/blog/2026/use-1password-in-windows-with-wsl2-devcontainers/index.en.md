@@ -3,7 +3,7 @@ title: 'Use 1Password in Windows with WSL2 Dev Containers'
 slug: 'use-1password-in-windows-with-wsl2-dev-containers'
 date: 2026-01-15T06:57:56-06:00
 lastmod: 2026-11-20T12:00:00-06:00
-description: 'A step-by-step guide to configuring 1Password as your unified SSH and Git signing agent across Windows, WSL2, and VS Code Dev Containers.'
+description: 'How to sign Git commits with the 1Password SSH agent from Windows, WSL2, and VS Code Dev Containers.'
 draft: false
 tags: [windows, wsl]
 image: 'images/cover.png'
@@ -11,7 +11,7 @@ image: 'images/cover.png'
 
 Docker Desktop is only free for personal use, education, non-commercial open source and small businesses, and as a contractor my work didn't always fit those cases. So I installed Docker directly in the WSL distro and moved all my development into Dev Containers inside WSL2, which also kept my code isolated from the Windows side. The problem I ran into was signing commits. I use the 1Password SSH agent on Windows with Windows Hello, and the setup I found points `.gitconfig` at `op-ssh-sign.exe` through `/mnt/c/` or through interop, but that only works in WSL itself. Inside a container that path doesn't exist, and containers can't see Windows mounts or named pipes.
 
-The fix is a small bridge: `socat` and `npiperelay` expose the Windows 1Password agent as a Unix socket in WSL, and the containers use that socket. You get biometric signing with Windows Hello for GitHub, GitLab, or Azure DevOps, no private keys in `~/.ssh/` on Linux, only the key you choose exposed by the agent, and one signing key that works the same in WSL and in any Dev Container.
+The fix is a small bridge. `socat` and `npiperelay` expose the Windows 1Password agent as a Unix socket in WSL, and the containers use that socket. You get biometric signing with Windows Hello for GitHub, GitLab, or Azure DevOps, no private keys in `~/.ssh/` on Linux, only the key you choose exposed by the agent, and one signing key that works the same in WSL and in any Dev Container.
 
 If you only work in WSL, 1Password's own {{< extlink href="https://developer.1password.com/docs/ssh/integrations/wsl/" >}}WSL integration{{< /extlink >}} is simpler. It relies on Windows interop, which containers don't have, so here we build the bridge.
 
@@ -19,7 +19,7 @@ If you only work in WSL, 1Password's own {{< extlink href="https://developer.1pa
     light-src="images/1password-ssh-agent-architecture-light.svg"
     dark-src="images/1password-ssh-agent-architecture-dark.svg"
     alt="1Password SSH agent system architecture"
-    title="System Architecture" >}}
+    title="System architecture" >}}
 
 ## Setup
 
@@ -142,9 +142,9 @@ git config --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
 
 Add the same public key to GitHub as a **Signing Key**. It's a separate entry from an Authentication Key, even for the same key. If you want GitHub to reject unsigned commits, add a ruleset or branch protection that requires signed commits.
 
-You don't need a `~/.ssh/config` for this, and don't turn on `ForwardAgent`: it lets every server you connect to use your agent while you're connected. If you need it for one server you trust, enable it for that host only.
+You don't need a `~/.ssh/config` for this, and don't turn on `ForwardAgent`, because it lets every server you connect to use your agent while you're connected. If you need it for one server you trust, enable it for that host only.
 
-Signing on Windows itself is a separate setup: in the 1Password app, open the key, choose **Configure Commit Signing**, and paste the snippet into your Windows `.gitconfig`.
+Signing on Windows itself is a separate setup. In the 1Password app, open the key, choose **Configure Commit Signing**, and paste the snippet into your Windows `.gitconfig`.
 
 ### Step 4: use it in a Dev Container
 
@@ -198,7 +198,7 @@ Anything running inside a container that gets the agent can ask it to sign, so o
     light-src="images/1password-ssh-authentication-flow-light.svg"
     dark-src="images/1password-ssh-authentication-flow-dark.svg"
     alt="1Password SSH agent authentication flow"
-    title="Authentication Flow" >}}
+    title="Authentication flow" >}}
 
 ## Check that it works
 

@@ -1,4 +1,4 @@
 ---
 title: Blog
-description: 'I write about my experiences in the tech industry, sharing moments of meaningful learning that have shaped my professional growth.'
+description: 'Notes on what I learn working in tech, including tools, certifications, and setups I have tried.'
 ---

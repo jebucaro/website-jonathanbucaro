@@ -1,4 +1,4 @@
 ---
 title: Blog
-description: 'Escribo sobre mis experiencias en la industria tecnológica, compartiendo momentos de aprendizaje significativo que han marcado mi crecimiento profesional.'
+description: 'Notas sobre lo que aprendo trabajando en tecnología, como herramientas, certificaciones y configuraciones que he probado.'
 ---

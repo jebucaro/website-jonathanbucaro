@@ -5,7 +5,7 @@ lastmod: 2026-11-03T00:00:00Z
 image: 'images/cover.png'
 tags: [windows, powershell]
 draft: false
-description: 'Te guío paso a paso para configurar Windows Terminal y Oh My Posh.'
+description: 'Cómo configurar Windows Terminal, PowerShell 7 y Oh My Posh con una Nerd Font, más unas cuantas herramientas de línea de comandos.'
 slug: 'improve-the-windows-terminal-experience-with-ohmyposh'
 ---
 
@@ -37,9 +37,9 @@ winget install Microsoft.WindowsTerminal -s winget
 
 ### Deja Windows Terminal como terminal predeterminada
 
-Abre Windows Terminal, dale clic derecho a la barra de título (fuera de las pestañas) o a la flecha junto a la última pestaña, y entra a “Settings”. También puedes usar `Ctrl + ,`.
+Abre Windows Terminal, dale clic derecho a la barra de título (fuera de las pestañas) o a la flecha junto a la última pestaña, y entra a "Settings". También puedes usar `Ctrl + ,`.
 
-En la sección **Startup**, pon **PowerShell** como perfil predeterminado y **Windows Terminal** como aplicación de terminal predeterminada, y dale “Save”.
+En la sección **Startup**, pon **PowerShell** como perfil predeterminado y **Windows Terminal** como aplicación de terminal predeterminada, y dale "Save".
 
 {{< gallery >}}
 {{< gallery-image src="images/windows-terminal-startup-configuration.png" alt="Configuración de inicio de Windows Terminal con PowerShell como perfil predeterminado y Windows Terminal como aplicación de terminal predeterminada" >}}
@@ -47,7 +47,7 @@ En la sección **Startup**, pon **PowerShell** como perfil predeterminado y **Wi
 
 ### Cambia la política de ejecución de scripts
 
-Por defecto, Windows de escritorio usa la política “Restricted”, que deja correr comandos sueltos pero no scripts, y Oh My Posh necesita scripts. “RemoteSigned” deja correr scripts locales y solo pide que los descargados estén firmados, y para la mayoría de casos es suficiente.
+Por defecto, Windows de escritorio usa la política "Restricted", que deja correr comandos sueltos pero no scripts, y Oh My Posh necesita scripts. "RemoteSigned" deja correr scripts locales y solo pide que los descargados estén firmados, y para la mayoría de casos es suficiente.
 
 Corre esto en PowerShell:
 
@@ -69,7 +69,7 @@ RemoteSigned
 
 ## Instala y configura Oh My Posh
 
-Esta es la pieza principal. Es muy personalizable y tiene una comunidad grande detrás.
+Oh My Posh dibuja el prompt. Tiene muchos temas y una comunidad grande.
 
 Instálalo con Winget desde PowerShell:
 
@@ -77,7 +77,7 @@ Instálalo con Winget desde PowerShell:
 winget install JanDeDobbeleer.OhMyPosh -s winget
 ```
 
-Cuando termine, abre otra pestaña de PowerShell para que agarre los cambios.
+Cuando termine, abre otra pestaña de PowerShell para que el comando esté disponible.
 
 Para actualizarlo después:
 
@@ -101,7 +101,7 @@ Te sale un nombre por línea, así que lo puedes filtrar para buscar una en espe
 oh-my-posh font list | findstr /i mono
 ```
 
-Oh My Posh recomienda la familia “Meslo”, que incluye “Meslo LGM NF”.
+Oh My Posh recomienda la familia "Meslo", que incluye "Meslo LGM NF".
 
 Cuando ya elegiste una, instálala:
 
@@ -169,7 +169,7 @@ Deberías ver que tu prompt cambia de una vez a algo como esto:
 
 Oh My Posh trae varios temas. Los puedes ver en la {{< extlink href="https://ohmyposh.dev/docs/themes" >}}documentación de temas de Oh My Posh{{< /extlink >}}.
 
-Elige el que te guste y pon su nombre (sin extensión) en la línea de tu perfil de PowerShell. Por ejemplo, para el tema minimalista “zash”, la línea queda así:
+Elige el que te guste y pon su nombre (sin extensión) en la línea de tu perfil de PowerShell. Por ejemplo, para el tema minimalista "zash", la línea queda así:
 
 ```powershell
 oh-my-posh init pwsh --strict --config "zash" | Invoke-Expression
@@ -212,7 +212,7 @@ PSReadLine es lo que maneja la edición de la línea de comandos en PowerShell: 
 - `Ctrl + arrow keys` para moverte por palabras
 - `Ctrl + L` para limpiar la pantalla
 
-Con un par de ajustes queda mejor. Abre tu perfil de PowerShell:
+Con un par de ajustes puedes mejorarla. Abre tu perfil de PowerShell:
 
 ```powershell
 code $PROFILE
@@ -240,7 +240,7 @@ Para ver todos los atajos:
 Get-PSReadLineKeyHandler
 ```
 
-Documentación oficial en el {{< extlink href="https://github.com/PowerShell/PSReadLine" >}}repo de PSReadLine en GitHub{{< /extlink >}}
+La documentación oficial está en el {{< extlink href="https://github.com/PowerShell/PSReadLine" >}}repo de PSReadLine en GitHub{{< /extlink >}}.
 
 ### fastfetch
 
@@ -262,7 +262,7 @@ fastfetch
 {{< gallery-image src="images/fastfetch.png" alt="Windows Terminal mostrando la salida de fastfetch con información del sistema incluyendo SO, CPU, RAM y detalles de hardware" >}}
 {{< /gallery >}}
 
-Más info en el {{< extlink href="https://github.com/fastfetch-cli/fastfetch" >}}repo de fastfetch en GitHub{{< /extlink >}}.
+Hay más información en el {{< extlink href="https://github.com/fastfetch-cli/fastfetch" >}}repo de fastfetch en GitHub{{< /extlink >}}.
 
 ### bat
 
@@ -290,7 +290,7 @@ En Windows instala también `less` para poder paginar:
 winget install jftuga.less
 ```
 
-Uso y detalles en el {{< extlink href="https://github.com/sharkdp/bat" >}}repo de bat en GitHub{{< /extlink >}} y en el {{< extlink href="https://github.com/jftuga/less-Windows" >}}repo de less-Windows{{< /extlink >}}.
+El uso y los detalles están en el {{< extlink href="https://github.com/sharkdp/bat" >}}repo de bat en GitHub{{< /extlink >}} y en el {{< extlink href="https://github.com/jftuga/less-Windows" >}}repo de less-Windows{{< /extlink >}}.
 
 ### eza
 

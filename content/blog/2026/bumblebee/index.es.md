@@ -2,7 +2,7 @@
 title: 'Auditando Máquinas de Desarrollo para Exposición en la Cadena de Suministro con Bumblebee'
 slug: 'bumblebee'
 date: 2026-05-27T19:53:56+00:00
-description: 'Un recorrido práctico por Bumblebee, el escáner de solo lectura de código abierto de Perplexity que te dice qué máquinas de desarrollo tienen una versión específica de un paquete instalada sin invocar ningún gestor de paquetes.'
+description: 'Cómo usé Bumblebee, el escáner de solo lectura de código abierto de Perplexity, para revisar mi máquina de desarrollo en busca de versiones específicas de paquetes sin correr ningún gestor de paquetes.'
 draft: false
 tags: [security, supply-chain, cli]
 image: 'images/cover.png'

@@ -4,7 +4,7 @@ date: 2020-09-14T19:56:03-06:00
 image: 'images/cover.png'
 tags: [windows, wsl]
 draft: false
-description: 'Aprende cómo instalar WSL2 en tu PC con Windows y explora capacidades del sistema Linux directamente en tu escritorio'
+description: 'Cómo instalar WSL2 en Windows 10 u 11, crear tu usuario de Linux y abrir tus proyectos en VS Code'
 slug: 'guide-enable-wsl2'
 ---
 

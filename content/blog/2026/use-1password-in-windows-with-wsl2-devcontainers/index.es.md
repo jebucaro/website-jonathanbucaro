@@ -3,7 +3,7 @@ title: 'Usa 1Password en Windows con Dev Containers en WSL2'
 slug: 'use-1password-in-windows-with-wsl2-dev-containers'
 date: 2026-01-15T06:57:56-06:00
 lastmod: 2026-11-20T12:00:00-06:00
-description: 'Una guía paso a paso para configurar 1Password como tu agente unificado de SSH y firma de Git en Windows, WSL2 y VS Code Dev Containers.'
+description: 'Cómo firmar commits de Git con el agente SSH de 1Password desde Windows, WSL2 y VS Code Dev Containers.'
 draft: false
 tags: [windows, wsl]
 image: 'images/cover.png'
@@ -11,7 +11,7 @@ image: 'images/cover.png'
 
 Docker Desktop solo es gratis para uso personal, educación, proyectos open source sin fines comerciales y empresas pequeñas, y como contratista mi trabajo no siempre entraba en esos casos. Así que instalé Docker directo en la distro de WSL y pasé todo mi desarrollo a Dev Containers dentro de WSL2, lo que además dejó mi código aislado del lado de Windows. El problema con el que me topé fue firmar los commits. Uso el agente SSH de 1Password en Windows con Windows Hello, y la configuración que encontré apunta el `.gitconfig` a `op-ssh-sign.exe` por `/mnt/c/` o por medio de Interop, pero eso solo funciona en WSL. Dentro de un contenedor esa ruta no existe, y los contenedores no ven los montajes ni los named pipes de Windows.
 
-La solución es un puente pequeño: `socat` y `npiperelay` exponen el agente de 1Password de Windows como un socket Unix en WSL, y los contenedores usan ese socket. Así firmas tus commits con Windows Hello para GitHub, GitLab o Azure DevOps, sin llaves privadas en `~/.ssh/` en Linux, exponiendo solo la llave que tú decidas, y con una sola llave de firma que funciona igual en WSL y en cualquier Dev Container.
+La solución es un puente pequeño. `socat` y `npiperelay` exponen el agente de 1Password de Windows como un socket Unix en WSL, y los contenedores usan ese socket. Así firmas tus commits con Windows Hello para GitHub, GitLab o Azure DevOps, sin llaves privadas en `~/.ssh/` en Linux, exponiendo solo la llave que tú decidas, y con una sola llave de firma que funciona igual en WSL y en cualquier Dev Container.
 
 Si solo trabajas en WSL, la {{< extlink href="https://developer.1password.com/docs/ssh/integrations/wsl/" >}}integración de 1Password con WSL{{< /extlink >}} es más sencilla. Depende de la interoperabilidad con Windows, que los contenedores no tienen, y por eso aquí armamos el puente.
 
@@ -142,9 +142,9 @@ git config --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
 
 Agrega la misma llave pública a GitHub como **Signing Key**. Es una entrada aparte de una Authentication Key, aunque sea la misma llave. Si quieres que GitHub rechace commits sin firma, agrega un ruleset o una protección de rama que exija commits firmados.
 
-No necesitas un `~/.ssh/config` para esto, y no actives `ForwardAgent`: con el reenvío activo, cualquier servidor al que te conectes puede usar tu agente mientras dure la conexión. Si lo necesitas para un servidor de confianza, actívalo solo para ese host.
+No necesitas un `~/.ssh/config` para esto, y no actives `ForwardAgent`, porque con el reenvío activo cualquier servidor al que te conectes puede usar tu agente mientras dure la conexión. Si lo necesitas para un servidor de confianza, actívalo solo para ese host.
 
-Firmar en el propio Windows es otra configuración: en la app de 1Password abre la llave, elige **Configure Commit Signing** y pega el fragmento en tu `.gitconfig` de Windows.
+Firmar en el propio Windows es otra configuración. En la app de 1Password abre la llave, elige **Configure Commit Signing** y pega el fragmento en tu `.gitconfig` de Windows.
 
 ### Paso 4: úsalo en un Dev Container
 

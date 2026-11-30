@@ -39,9 +39,7 @@ Cada uno tenía sentido para quien lo escribió, pero leídos después como list
 
 El historial se vuelve algo que puedes recorrer de un vistazo, y como muchos gitmojis también indican su impacto en semver (✨ es un minor, 🐛 un patch, 💥 un major), el log te dice qué trae el siguiente release.
 
-> Una convención solo funciona si la gente la sigue, y nadie sigue una de memoria por mucho tiempo.
-
-Por eso necesita un hook de commit que pida el emoji justo en el momento de hacer commit. Ese hook además tiene que vivir en el repositorio, si no, solo existe en la máquina de quien lo instaló. Las herramientas de gitmoji que ya existen resuelven esto para proyectos JavaScript, pero asumen Node.js, y un equipo .NET no debería tener que instalar Node en cada máquina solo para compartir un hook de commit.
+Una convención solo funciona si la gente la sigue, y casi nadie sigue una de memoria por mucho tiempo. Por eso necesita un hook de commit que pida el emoji justo en el momento de hacer commit. Ese hook además tiene que vivir en el repositorio, si no, solo existe en la máquina de quien lo instaló. Las herramientas de gitmoji que ya existen resuelven esto para proyectos JavaScript, pero asumen Node.js, y un equipo .NET no debería tener que instalar Node en cada máquina solo para compartir un hook de commit.
 
 {{< callout note >}}
 `dotnet-gitmoji` es mi respuesta a eso. Es una herramienta .NET, publicada en {{< extlink href="https://www.nuget.org/packages/dotnet-gitmoji" >}}NuGet{{< /extlink >}}, que instala un hook `prepare-commit-msg` a través de {{< extlink href="https://alirezanet.github.io/Husky.Net/" >}}Husky.Net{{< /extlink >}}. El hook, las versiones fijadas de las herramientas y el target de MSBuild que las instala quedan versionados en el repositorio, así que alguien del equipo que lo clona y ejecuta `dotnet restore`, o simplemente abre la solución en Visual Studio o Rider, obtiene el picker de gitmoji en su siguiente commit. Toda la convención se queda dentro del SDK de .NET, NuGet y MSBuild.
@@ -127,14 +125,14 @@ El hook ya está activo, así que este mismo commit pasa por el picker.
 A partir de aquí, cada `git commit` abre un picker con fuzzy search. Escribe `bug` y la lista se reduce a 🐛, con un panel debajo que explica qué significa y su impacto en semver: "Fix a bug.", un patch. Presiona Enter, confirma el título y el commit queda como `🐛 Fix login redirect`. Tu historial anterior se queda como estaba, y cada commit desde la configuración en adelante sigue la convención.
 
 {{< callout tip >}}
-Quien clone el repositorio no repite ninguno de estos pasos: un `dotnet restore` y el picker se abre en su siguiente commit.
+Quien clone el repositorio no repite ninguno de estos pasos. Un `dotnet restore` y el picker se abre en su siguiente commit.
 {{< /callout >}}
 
 ## Lo que aprendí construyéndola
 
-El picker es la parte que la gente ve, pero la mayor parte del trabajo en una herramienta tan pequeña es la plomería entre Git, la terminal y MSBuild. Estos cuatro problemas fueron los que más me enseñaron.
+El picker es la parte que la gente ve, pero la mayor parte del trabajo en una herramienta tan pequeña es la integración entre Git, la terminal y MSBuild. Estos cuatro problemas fueron los que más me enseñaron.
 
-### El hook que perdió su terminal
+### Los hooks de Git corren sin terminal
 
 {{< challenge >}}
 {{< challenge-problem >}}
@@ -143,18 +141,18 @@ Git ejecuta `prepare-commit-msg` con stdin redirigido lejos de la terminal. Eso 
 {{< challenge-decision >}}
 gitmoji-cli lo resuelve en el shell, con `exec < /dev/tty` al inicio del script del hook. Eso no funciona aquí, porque el script del hook lo escribe Husky.Net, no dotnet-gitmoji, así que la herramienta tiene que resolverlo desde adentro. Como primera acción de `Program.Main`, `TtyConsoleInput.TryReopenStdin()` reemplaza el handle de stdin del propio proceso por el dispositivo de la terminal, antes de que cualquier código lea `Console.IsInputRedirected`. En Unix abre `/dev/tty` y lo duplica sobre el descriptor de archivo 0. En Windows abre `CONIN$` y lo establece como handle de entrada estándar. Cuando stdin ya es una terminal, como pasa cuando ejecutas la herramienta a mano, la llamada no cambia nada.
 
-La lección que me llevo de este: un hook de Git no es tu sesión de terminal. Lo que un hook necesite del usuario, tiene que ir a buscarlo de forma explícita.
+La lección que me llevo de este es que un hook de Git no es tu sesión de terminal. Lo que un hook necesite del usuario, tiene que ir a buscarlo de forma explícita.
 {{< /challenge-decision >}}
 {{< /challenge >}}
 
-### El tool manifest es el contrato del equipo
+### El tool manifest fija las versiones del equipo
 
 {{< challenge >}}
 {{< challenge-problem >}}
 Una .NET tool se puede instalar de forma global, una vez por máquina, o local, fijada en el `dotnet-tools.json` del repositorio. La instalación global es cómoda, pero significa que cada persona del equipo ejecuta la versión que le tocó instalar, y un hook que se comporta distinto de una máquina a otra es peor que no tener hook.
 {{< /challenge-problem >}}
 {{< challenge-decision >}}
-La configuración es local primero, a propósito. El tool manifest se versiona con el repositorio, así que funciona como un contrato: todos los que hacen restore obtienen el mismo Husky.Net y el mismo `dotnet-gitmoji`, y subir de versión es un cambio revisado como cualquier otro. La instalación global sigue funcionando para uso personal entre repositorios, pero la documentación la trata como la excepción.
+La configuración es local primero, a propósito. El tool manifest se versiona con el repositorio, así que todos los que hacen restore obtienen el mismo Husky.Net y el mismo `dotnet-gitmoji`, y subir de versión es un cambio revisado como cualquier otro. La instalación global sigue funcionando para uso personal entre repositorios, pero la documentación la trata como la excepción.
 
 El hook tiene que llamar a la herramienta correctamente en cualquier caso, así que `init` revisa al generar el script qué tipo de instalación tiene enfrente. Sube desde la raíz del repositorio buscando `.config/dotnet-tools.json` o un `dotnet-tools.json` en la raíz (.NET 10 crea el segundo, los SDKs anteriores el primero) y revisa si `dotnet-gitmoji` aparece ahí:
 
@@ -179,7 +177,7 @@ Una instalación local recibe `dotnet tool run dotnet-gitmoji` en el script, una
 Toda la historia de equipo depende de un momento: alguien clona el repositorio, ejecuta `dotnet restore` y el hook queda instalado. Mi primer target de MSBuild se enganchaba con `AfterTargets="Restore"`, que parece justo el lugar correcto, y en silencio nunca se ejecutaba. Cuando haces restore de una solución, que es lo que hace un `dotnet restore` normal en la raíz de un repositorio que tiene una, NuGet restaura todos los proyectos desde el nivel de la solución y nunca ejecuta el target `Restore` de cada proyecto. Sin error, sin advertencia, solo una persona del equipo sin hook y sin idea de por qué.
 {{< /challenge-problem >}}
 {{< challenge-decision >}}
-Ahora el target se engancha con `BeforeTargets="Restore;CollectPackageReferences"`. `CollectPackageReferences` se ejecuta para cada proyecto tanto en restore como en build, así que el target corre en ambos casos. Un par `Inputs`/`Outputs` lo mantiene incremental: solo vuelve a correr cuando cambia `dotnet-tools.json` o después de un `dotnet clean`. También es la razón por la que la configuración no usa `husky attach` como atajo, porque Husky.Net 0.9.1 escribe un target `AfterTargets="Restore"` y deja fijo `.config/dotnet-tools.json`, que .NET 10 ya no crea.
+Ahora el target se engancha con `BeforeTargets="Restore;CollectPackageReferences"`. `CollectPackageReferences` se ejecuta para cada proyecto tanto en restore como en build, así que el target corre en ambos casos. Un par `Inputs`/`Outputs` lo mantiene incremental. Solo vuelve a correr cuando cambia `dotnet-tools.json` o después de un `dotnet clean`. También es la razón por la que la configuración no usa `husky attach` como atajo, porque Husky.Net 0.9.1 escribe un target `AfterTargets="Restore"` y deja fijo `.config/dotnet-tools.json`, que .NET 10 ya no crea.
 
 Este arreglo tiene un costo, y prefiero nombrarlo. Como el target corre antes del restore, un repositorio con un feed privado de NuGet detrás de un credential helper puede ejecutar `dotnet tool restore` antes de que el helper inicie sesión, y hacer fallar el restore. Esas personas definen `HUSKY=0` e instalan el hook una vez a mano. Husky.Net tomó la decisión opuesta, que se sigue en {{< extlink href="https://github.com/alirezanet/Husky.Net/issues/176" >}}Husky.Net #176{{< /extlink >}}. Para una herramienta cuya promesa completa es "clona, haz restore, haz commit", un hook que nunca se ejecuta en el restore de una solución era la peor falla.
 {{< /challenge-decision >}}
@@ -192,9 +190,9 @@ Este arreglo tiene un costo, y prefiero nombrarlo. Como el target corre antes de
 `.gitmojirc.json` se versiona y lo comparte todo el equipo, lo cual es correcto para ajustes como la salida en emoji o shortcode, la longitud del título o los scopes. Un tema de color de terminal es distinto: es una preferencia personal, y el fondo y el soporte de color varían de máquina a máquina. Poner `theme` en el archivo compartido significa imponerle a todos los colores de una sola persona, o convertirlo en una fuente de conflictos de merge sin sentido.
 {{< /challenge-problem >}}
 {{< challenge-decision >}}
-Dividí la configuración según a quién pertenece en lugar de por formato de archivo. La configuración del repositorio es la única fuente para todo lo que debe ser idéntico en el equipo. La configuración global personal en `~/.dotnet-gitmoji/config.json` guarda exactamente un ajuste, `theme`, y nada más. La resolución del tema nunca toma el tema del archivo del repositorio: revisa la variable de entorno `DOTNET_GITMOJI_THEME`, después la configuración global, y por último usa el valor por defecto incluido. Una clave en el archivo equivocado se ignora con una nota en stderr en lugar de aplicarse a medias, así un error queda a la vista en vez de sorprender.
+Dividí la configuración según a quién pertenece en lugar de por formato de archivo. La configuración del repositorio es la única fuente para todo lo que debe ser idéntico en el equipo. La configuración global personal en `~/.dotnet-gitmoji/config.json` guarda exactamente un ajuste, `theme`, y nada más. La resolución del tema nunca toma el tema del archivo del repositorio. Revisa la variable de entorno `DOTNET_GITMOJI_THEME`, después la configuración global, y por último usa el valor por defecto incluido. Una clave en el archivo equivocado se ignora con una nota en stderr en lugar de aplicarse a medias, así un error queda a la vista en vez de sorprender.
 
-La regla general que me llevé: antes de decidir dónde vive un ajuste, pregúntate quién debería poder cambiarlo.
+La regla general que me llevé es preguntarme quién debería poder cambiar un ajuste antes de decidir dónde vive.
 {{< /challenge-decision >}}
 {{< /challenge >}}
 

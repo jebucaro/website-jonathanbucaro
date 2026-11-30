@@ -10,7 +10,7 @@ tags: [windows, wsl, ai-tools]
 
 Lo que más extrañé al pasar de Docker Desktop a Docker Engine fue el {{< extlink href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/get-started/" >}}MCP Gateway{{< /extlink >}}. Pensaba que solo venía con Desktop, el cual ya no uso (en mi [post de 1Password](/es/blog/use-1password-in-windows-with-wsl2-dev-containers/) cuento la razón). Y era justo lo que buscaba: que los servidores MCP de mis agentes corrieran en contenedores aislados, sin dejar el token de GitHub en texto plano en algún archivo de configuración. Para mi sorpresa, el gateway es un plugin open source del CLI de Docker y corre sin problema sobre Docker Engine dentro de WSL2.
 
-En el camino encontré varias guías con comandos que no funcionaban, así que aquí te comparto lo que sí me funcionó: Claude Code conectado al gateway, con el token de GitHub saliendo de **1Password** y sin que el agente pueda ver el resto de mis vaults. Lo probé con Docker Engine 29.10 y `docker mcp` v0.44.3.
+En el camino encontré varias guías con comandos que no funcionaban, así que aquí te comparto lo que sí me funcionó: Claude Code conectado al gateway, con el token de GitHub saliendo de 1Password y sin que el agente pueda ver el resto de mis vaults. Lo probé con Docker Engine 29.10 y `docker mcp` v0.44.3.
 
 {{< figure-dynamic
     light-src="images/docker-mcp-gateway-architecture-light.svg"
@@ -156,7 +156,7 @@ exec docker mcp gateway run \
 
 `DOCKER_MCP_IN_CONTAINER=1` le indica al gateway que no está corriendo con Docker Desktop. Sin esa variable, `gateway run` no arranca ningún servidor y lista 0 herramientas, también sin dar ningún error.
 
-El gateway lee lo que le pasas en `--secrets` una sola vez al arrancar, por eso funciona con una sustitución de procesos (process substitution) y el token de GitHub nunca se escribe en disco. Antes de arrancar el gateway, el script borra del entorno el token del service account, y así ni el gateway ni sus contenedores lo reciben. El `</dev/null` lo agregué después de mi primer intento con Claude Code, que se quedó esperando 30 segundos y falló porque `op.exe` heredaba el stdin que Claude Code usa para hablar con el gateway y se comía el primer mensaje.
+El gateway lee lo que le pasas en `--secrets` una sola vez al arrancar, por eso funciona con una sustitución de procesos (process substitution) y el token de GitHub nunca se escribe en disco. Antes de arrancar el gateway, el script borra del entorno el token del service account, y así ni el gateway ni sus contenedores lo reciben. El `</dev/null` lo agregué después de mi primer intento con Claude Code, que se quedó esperando 30 segundos y falló porque `op.exe` heredaba el stdin que Claude Code usa para hablar con el gateway y consumía el primer mensaje.
 
 {{< callout warning >}}
 Si el gateway no puede leer un archivo de secretos, no da ningún error y arranca sin el secreto. Por eso el wrapper revisa que el token no venga vacío.
