@@ -58,13 +58,9 @@ Result:   Real numbers + the command that was used
 
 That exercise saves you work later, because almost all of it carries straight into the skill: the parameters end up as flags, the user's phrases feed the trigger, and the steps turn into examples. You already have the tool, what the skill adds is knowing when and how to use it.
 
-## The four pillars
+## The four parts of a skill
 
-{{< gallery >}}
-{{< gallery-image src="images/four-pillars.jpg" alt="Worm's-eye view of four concrete pillars against a cloudy sky." >}}
-{{< /gallery >}}
-
-I boiled the process down to four pillars, and they work the same for a Python script, a Node CLI, or a bash wrapper around an internal API.
+I boiled the process down to four parts, and they work the same for a Python script, a Node CLI, or a bash wrapper around an internal API.
 
 ### 1. A deterministic CLI
 
@@ -234,7 +230,7 @@ Once it's installed, Claude Code knows when to reach for `pokecli` and which com
 {{< gallery-image src="images/pokecli-help.png" alt="Windows Terminal showing the result of running pokecli's help command" >}}
 {{< /gallery >}}
 
-The `SKILL.md` in the repo is 192 lines, and you can see all four pillars in it. These are the parts worth a closer look.
+The `SKILL.md` in the repo is 192 lines, and all four parts show up in it. These are the sections worth a closer look.
 
 ### Frontmatter and the whole grammar
 
@@ -407,7 +403,5 @@ Which script are you going to convert first? Message me on {{< extlink href="htt
 ---
 
 Photo by {{< extlink href="https://unsplash.com/@jmanalog?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Jay{{< /extlink >}} on {{< extlink href="https://unsplash.com/photos/shallow-focus-photo-of-pokeball-dkFJST9zZZo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
-
-Photo by {{< extlink href="https://unsplash.com/@davideragusa?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}davide ragusa{{< /extlink >}} on {{< extlink href="https://unsplash.com/photos/worms-eye-view-of-four-stone-structures-during-daytime-slgtMF8EjYE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
 
 Pokémon and Pokémon character names are trademarks of Nintendo.

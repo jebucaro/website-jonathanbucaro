@@ -58,13 +58,9 @@ Resultado: Cifras reales + el comando usado
 
 Ese ejercicio te ahorra trabajo después, porque casi todo pasa directo al skill: los parámetros terminan siendo flags, las frases del usuario sirven para el trigger y los pasos se convierten en ejemplos. La herramienta ya la tienes, lo que el skill aporta es saber cuándo y cómo usarla.
 
-## Los cuatro pilares
+## Las cuatro partes de un skill
 
-{{< gallery >}}
-{{< gallery-image src="images/four-pillars.jpg" alt="Vista desde abajo de cuatro pilares de concreto contra un cielo nublado." >}}
-{{< /gallery >}}
-
-Resumí el proceso en cuatro pilares, y funcionan igual para un script de Python, un CLI de Node o un wrapper de bash sobre una API interna.
+Resumí el proceso en cuatro partes, y funcionan igual para un script de Python, un CLI de Node o un wrapper de bash sobre una API interna.
 
 ### 1. Un CLI determinista
 
@@ -234,7 +230,7 @@ Ya instalado, Claude Code sabe cuándo usar `pokecli` y qué comando responde ca
 {{< gallery-image src="images/pokecli-help.png" alt="Windows Terminal mostrando el resultado del comando de ayuda de pokecli" >}}
 {{< /gallery >}}
 
-El `SKILL.md` del repo tiene 192 líneas y en él se ven los cuatro pilares. Estas son las partes que vale la pena ver con calma.
+El `SKILL.md` del repo tiene 192 líneas y en él aparecen las cuatro partes. Estas son las secciones que vale la pena ver con calma.
 
 ### Frontmatter y la gramática completa
 
@@ -407,7 +403,5 @@ Cerré la charla diciendo que nadie se quedó atrás, porque los scripts que ya 
 ---
 
 Foto de {{< extlink href="https://unsplash.com/@jmanalog?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Jay{{< /extlink >}} en {{< extlink href="https://unsplash.com/photos/shallow-focus-photo-of-pokeball-dkFJST9zZZo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
-
-Foto de {{< extlink href="https://unsplash.com/@davideragusa?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}davide ragusa{{< /extlink >}} en {{< extlink href="https://unsplash.com/photos/worms-eye-view-of-four-stone-structures-during-daytime-slgtMF8EjYE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
 
 Pokémon y los nombres de los personajes de Pokémon son marcas registradas de Nintendo.

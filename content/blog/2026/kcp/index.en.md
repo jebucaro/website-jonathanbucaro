@@ -5,7 +5,8 @@ description: 'I earned the Kanban Coaching Professional (KCP) credential from Ka
 draft: false
 tags: [personal, kanban]
 image: 'images/cover.png'
-slug: 'kanban-coaching-profesional'
+slug: 'kanban-coaching-professional'
+aliases: ['/blog/kanban-coaching-profesional/']
 ---
 
 ## Kanban Coaching Professional
