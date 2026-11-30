@@ -8,7 +8,7 @@ draft: false
 tags: [windows, wsl, ai-tools]
 ---
 
-Lo que más extrañé al pasar de Docker Desktop a Docker Engine fue el {{< extlink href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/get-started/" >}}MCP Gateway{{< /extlink >}}. Pensaba que solo venía con Desktop, el cual ya no uso (en mi [post de 1Password](/es/blog/use-1password-in-windows-with-wsl2-dev-containers/) cuento la razón). Y era justo lo que buscaba: que los servidores MCP de mis agentes corrieran en contenedores aislados, sin dejar el token de GitHub en texto plano en algún archivo de configuración. Para mi sorpresa, el gateway es un plugin open source del CLI de Docker y corre sin problema sobre Docker Engine dentro de WSL2.
+Al pasar de Docker Desktop a Docker Engine, lo que más extrañé fue el {{< extlink href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/get-started/" >}}MCP Gateway{{< /extlink >}}. Pensaba que solo venía con Desktop. Ya no uso Desktop, y en mi [post de 1Password](/es/blog/use-1password-in-windows-with-wsl2-dev-containers/) cuento la razón. El gateway era justo lo que buscaba: que los servidores MCP de mis agentes corrieran en contenedores aislados, sin dejar el token de GitHub en texto plano en algún archivo de configuración. Para mi sorpresa, el gateway es un plugin open source del CLI de Docker y corre sin problema sobre Docker Engine dentro de WSL2.
 
 En el camino encontré varias guías con comandos que no funcionaban, así que aquí te comparto lo que sí me funcionó: Claude Code conectado al gateway, con el token de GitHub saliendo de 1Password y sin que el agente pueda ver el resto de mis vaults. Lo probé con Docker Engine 29.10 y `docker mcp` v0.44.3.
 
@@ -41,14 +41,14 @@ Debería mostrar `v0.44.3`. Revisa la {{< extlink href="https://github.com/docke
 
 ## Escoge un servidor para probar
 
-Escogí el servidor oficial de GitHub porque necesita un secreto y también acceso a la red. El catálogo de Docker es una imagen OCI, así que descarga el catálogo y busca `github-official` (escribe `/github-official` en `less`):
+Escogí el servidor oficial de GitHub porque necesita un secreto y también acceso a la red. El catálogo de Docker es una imagen OCI, así que descarga el catálogo y busca `github-official`. En `less`, escribe `/github-official`:
 
 ```bash
 docker mcp catalog pull mcp/docker-mcp-catalog
 docker mcp catalog show mcp/docker-mcp-catalog | less
 ```
 
-Algunos ejemplos usan un servidor que se llama solo `github`, pero el catálogo lo marca como "GitHub (Archived)". En la entrada de `github-official` ves el secreto que espera, `github.personal_access_token`, que llega al contenedor como `GITHUB_PERSONAL_ACCESS_TOKEN`.
+Algunos ejemplos usan un servidor llamado `github`, pero el catálogo lo marca como "GitHub (Archived)". En la entrada de `github-official` ves el secreto que espera, `github.personal_access_token`, que llega al contenedor como `GITHUB_PERSONAL_ACCESS_TOKEN`.
 
 ## Encuentra op.exe desde WSL
 
@@ -58,7 +58,7 @@ El CLI de 1Password para Linux no se puede comunicar con la app de 1Password en 
 (Get-Command op.exe).Source
 ```
 
-Convierte esa ruta al formato de WSL y guárdala en una variable (ejecútalo desde WSL):
+Desde WSL, convierte esa ruta al formato de WSL y guárdala en una variable:
 
 ```bash {hl_lines=[1]}
 OP="$(wslpath 'C:\Users\<you>\...\op.exe')"
@@ -66,7 +66,7 @@ OP="$(wslpath 'C:\Users\<you>\...\op.exe')"
 echo "$OP"
 ```
 
-Anota lo que imprime el comando `echo`, lo vas a necesitar en el wrapper. Deja esta terminal abierta para la siguiente sección o, si abres otra, vuelve a definir `OP`.
+Anota lo que imprime `echo`. Lo vas a necesitar en el wrapper. Deja esta terminal abierta para la siguiente sección o, si abres otra, vuelve a definir `OP`.
 
 Los programas de Windows que llamas desde WSL terminan cada línea de su salida con `\r\n`, por eso los valores se limpian con `tr -d '\r'`. Tampoco ven tus variables de entorno de Linux, a menos que las agregues a `WSLENV`.
 
@@ -156,17 +156,19 @@ exec docker mcp gateway run \
 
 `DOCKER_MCP_IN_CONTAINER=1` le indica al gateway que no está corriendo con Docker Desktop. Sin esa variable, `gateway run` no arranca ningún servidor y lista 0 herramientas, también sin dar ningún error.
 
-El gateway lee lo que le pasas en `--secrets` una sola vez al arrancar, por eso funciona con una sustitución de procesos (process substitution) y el token de GitHub nunca se escribe en disco. Antes de arrancar el gateway, el script borra del entorno el token del service account, y así ni el gateway ni sus contenedores lo reciben. El `</dev/null` lo agregué después de mi primer intento con Claude Code, que se quedó esperando 30 segundos y falló porque `op.exe` heredaba el stdin que Claude Code usa para hablar con el gateway y consumía el primer mensaje.
+El gateway lee lo que le pasas en `--secrets` una sola vez al arrancar. Por eso funciona una sustitución de procesos, y el token de GitHub nunca se escribe en disco. Antes de arrancar el gateway, el script borra del entorno el token del service account. Así ni el gateway ni sus contenedores lo reciben.
+
+Agregué `</dev/null` después de mi primer intento con Claude Code, que se quedó esperando 30 segundos y falló. `op.exe` heredaba el stdin que Claude Code usa para hablar con el gateway, y consumía el primer mensaje.
 
 {{< callout warning >}}
 Si el gateway no puede leer un archivo de secretos, no da ningún error y arranca sin el secreto. Por eso el wrapper revisa que el token no venga vacío.
 {{< /callout >}}
 
-Por lo mismo no uso el parámetro `--watch`. `<(...)` es un pipe que parece archivo (algo como `/dev/fd/63`) y solo se puede leer una vez. Cuando `--watch` recarga la configuración, el gateway vuelve a leer esa ruta, la encuentra vacía y arranca los servidores sin el token, otra vez sin avisar.
+Por lo mismo no uso el parámetro `--watch`. La sintaxis `<(...)` crea un pipe que parece archivo, como `/dev/fd/63`. Un pipe solo se puede leer una vez. Cuando `--watch` recarga la configuración, el gateway vuelve a leer esa ruta, la encuentra vacía y arranca los servidores sin el token. No da ninguna advertencia.
 
-La documentación de Docker configura los servidores con profiles (`docker mcp gateway run --profile <nombre>`), pero asume que tienes Docker Desktop. En Docker Engine, los profiles leen sus secretos del {{< extlink href="https://github.com/docker/secrets-engine" >}}Secrets Engine{{< /extlink >}} de Docker, que ahí todavía es experimental y necesita D-Bus y un keyring como GNOME Keyring. Una distro de WSL no trae ninguno de los dos por defecto, así que ahí se cae. Y aunque los tuviera, el gateway no acepta los parámetros `--secrets` y `--profile` juntos. Por eso el wrapper le pasa los servidores con `--servers`.
+La documentación de Docker configura los servidores con profiles, usando `docker mcp gateway run --profile <nombre>`. La documentación asume que tienes Docker Desktop. En Docker Engine, los profiles leen sus secretos del {{< extlink href="https://github.com/docker/secrets-engine" >}}Secrets Engine{{< /extlink >}} de Docker. El Secrets Engine todavía es experimental ahí, y necesita D-Bus y un keyring como GNOME Keyring. Una distro de WSL no trae ninguno de los dos por defecto, así que se cae. Además, el gateway no acepta los parámetros `--secrets` y `--profile` juntos. Por eso el wrapper le pasa los servidores con `--servers`.
 
-Con `--servers` pierdes las dynamic tools del gateway (`mcp-find`, `mcp-add`, `code-mode`), que le permiten al agente agregar servidores del catálogo a media conversación. Como el agente tiene acceso a mis tokens, igual prefiero una lista fija.
+Con `--servers` pierdes las dynamic tools del gateway `mcp-find`, `mcp-add` y `code-mode`. Le permiten al agente agregar servidores del catálogo a media conversación. Como el agente tiene acceso a mis tokens, igual prefiero una lista fija.
 
 | Configuración                    | Resultado      | Por qué                                                                                        |
 | -------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
@@ -200,7 +202,7 @@ claude mcp list
 MCP_DOCKER: mcp-gateway  - ✔ Connected
 ```
 
-Reinicia Claude Code y las herramientas de GitHub van a aparecer en `/mcp`.
+Reinicia Claude Code. Las herramientas de GitHub van a aparecer en `/mcp`.
 
 ## Agrega otros servidores del catálogo
 
@@ -242,15 +244,15 @@ Si necesita alguno, guarda primero la credencial en la bóveda de AI Agents, lé
    "$@"
 ```
 
-Vuelve a correr `mcp-gateway --dry-run --verbose` y deberías ver `BRAVE_API_KEY` enmascarado igual que el token de GitHub. Después reinicia Claude Code para que levante los servidores nuevos.
+Vuelve a correr `mcp-gateway --dry-run --verbose` `BRAVE_API_KEY` aparece enmascarado, igual que el token de GitHub. Después reinicia Claude Code para que levante los servidores nuevos.
 
 ## Qué protege y qué no
 
-El servidor de GitHub corre con `no-new-privileges`. El token se pasa por nombre (`-e GITHUB_PERSONAL_ACCESS_TOKEN`), así que no aparece en la lista de procesos, y el parámetro `--block-secrets` (activo por defecto) bloquea secretos en las llamadas y respuestas de las herramientas. El token de GitHub no queda en la configuración de Claude Code, ni en mis dotfiles, ni en un `.env`, solo vive en memoria y dentro del contenedor.
+El servidor de GitHub corre con `no-new-privileges`. Docker pasa el token por nombre con `-e GITHUB_PERSONAL_ACCESS_TOKEN`, así que no aparece en la lista de procesos. El parámetro `--block-secrets`, activo por defecto, bloquea secretos en las llamadas y respuestas de las herramientas. El token de GitHub vive solo en memoria y dentro del contenedor. No queda en la configuración de Claude Code, ni en mis dotfiles, ni en un `.env`.
 
 Al agente, en cambio, no lo aísla. Claude Code, como cualquier proceso que corra con mi usuario, puede leer el archivo con el token del service account. Y como puede correr `docker`, también puede hacer `docker inspect` al contenedor y ver el token de GitHub, igual que cualquiera con acceso al socket de Docker. `op.exe` con la integración de escritorio sigue ahí, protegido solo por el aviso de aprobación de 1Password. Cuando ya te funcione el service account, puedes apagar **Integrate with 1Password CLI** en **Settings > Developer** si nada más depende de esa configuración.
 
-Y el agente ni siquiera necesita ver el token para usarlo mal. Si lee un issue o un README con instrucciones escondidas (prompt injection), puede llamar a las herramientas de GitHub con todo lo que el token permita.
+Y el agente ni siquiera necesita ver el token para usarlo mal. Si lee un issue o un README con instrucciones escondidas, eso es un prompt injection. El agente puede entonces llamar a las herramientas de GitHub con todo lo que el token permita.
 
 | Capa                                          | Qué limita                                                                | Qué sigue permitiendo                                                      |
 | --------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -263,9 +265,9 @@ Y el agente ni siquiera necesita ver el token para usarlo mal. Si lee un issue o
 
 Si algo se filtra, lo peor que sale es un token fine-grained que expira y acceso de lectura a un vault que solo tiene los tokens del agente. Hasta ahí llegan los permisos del token, y el parámetro `--tools` del gateway o el modo de solo lectura del servidor de GitHub los pueden recortar todavía más.
 
-El service account dura 90 días y los tokens de GitHub lo que tú les pongas, así que dales una expiración corta y rótalos de vez en cuando.
+El service account dura 90 días. Los tokens de GitHub duran lo que tú les pongas. Dales una expiración corta y rótalos de vez en cuando.
 
-Para aislar al agente está {{< extlink href="https://docs.docker.com/ai/sandboxes/" >}}Docker Sandboxes{{< /extlink >}}, y el {{< extlink href="https://1password.com/blog/introducing-1password-credential-broker" >}}Credential Broker{{< /extlink >}} de 1Password parece una forma de quitar del todo el token del service account. Todavía no he probado ninguno de los dos. Claude Code también tiene su propio {{< extlink href="https://code.claude.com/docs/en/sandboxing" >}}sandbox{{< /extlink >}} para los comandos que corre con Bash (en WSL2 usa bubblewrap). No rompe esta configuración, porque los servidores MCP corren fuera de él. Eso sí, viene apagado por defecto, y aunque lo actives, Bash puede seguir leyendo el archivo del token hasta que agregues su ruta a `sandbox.filesystem.denyRead`.
+Para aislar al agente está {{< extlink href="https://docs.docker.com/ai/sandboxes/" >}}Docker Sandboxes{{< /extlink >}}, y el {{< extlink href="https://1password.com/blog/introducing-1password-credential-broker" >}}Credential Broker{{< /extlink >}} de 1Password parece una forma de quitar del todo el token del service account. Todavía no he probado ninguno de los dos. Claude Code también tiene su propio {{< extlink href="https://code.claude.com/docs/en/sandboxing" >}}sandbox{{< /extlink >}} para los comandos que corre con Bash. En WSL2 usa bubblewrap. No rompe esta configuración, porque los servidores MCP corren fuera de él. Viene apagado por defecto. Aunque lo actives, Bash puede seguir leyendo el archivo del token hasta que agregues su ruta a `sandbox.filesystem.denyRead`.
 
 ---
 

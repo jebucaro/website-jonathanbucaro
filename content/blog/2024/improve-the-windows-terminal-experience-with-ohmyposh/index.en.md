@@ -9,7 +9,7 @@ description: 'How to set up Windows Terminal, PowerShell 7, and Oh My Posh with 
 slug: 'improve-the-windows-terminal-experience-with-ohmyposh'
 ---
 
-I wanted my Windows terminal to look good and show more at a glance, so I set it up with PowerShell 7, Windows Terminal, Oh My Posh with a Nerd Font, and a few command-line tools. I wrote the steps down so I could repeat them, and so you can too, even if you've never customized a terminal before.
+I wanted my Windows terminal to look good and show more at a glance. I set it up with PowerShell 7, Windows Terminal, Oh My Posh with a Nerd Font, and a few command-line tools. I wrote the steps down so I can repeat them. You can follow them too, even if you have never customized a terminal.
 
 ## Install PowerShell
 
@@ -37,9 +37,9 @@ winget install Microsoft.WindowsTerminal -s winget
 
 ### Set Windows Terminal as the default terminal application
 
-Open Windows Terminal, right-click on the title bar (outside the tabs) or click the down arrow next to the last tab and select "Settings." You can also press `Ctrl + ,` to open settings directly.
+Open Windows Terminal. Right-click the title bar outside the tabs, or click the down arrow next to the last tab, and select **Settings**. You can also press `Ctrl + ,` to open the settings directly.
 
-Find the **Startup** section. On the right, set **PowerShell** as the Default Profile and **Windows Terminal** as the Default Terminal Application, then click "Save."
+Find the **Startup** section. Set **Default profile** to **PowerShell** and **Default terminal application** to **Windows Terminal**. Then click **Save**.
 
 {{< gallery >}}
 {{< gallery-image src="images/windows-terminal-startup-configuration.png" alt="Windows Terminal Startup settings with PowerShell as the default profile and Windows Terminal as the default terminal application" >}}
@@ -47,7 +47,7 @@ Find the **Startup** section. On the right, set **PowerShell** as the Default Pr
 
 ### Configure PowerShell script execution policy
 
-By default, Windows desktops use the "Restricted" policy, which runs single commands but not scripts, and Oh My Posh needs scripts. "RemoteSigned" runs local scripts and only requires downloaded ones to be signed, which is enough for most cases.
+Windows desktops use the `Restricted` policy by default. It runs single commands but not scripts, and Oh My Posh needs scripts. The `RemoteSigned` policy runs local scripts and requires only downloaded scripts to be signed. That is enough for most cases.
 
 Run this in PowerShell:
 
@@ -113,9 +113,9 @@ Fonts always install for your current user, so there's no need for an elevated t
 
 ### Configure Windows Terminal to use a Nerd Font
 
-Open Windows Terminal's settings JSON file by pressing `Ctrl + Shift + ,` or via "Settings > Open JSON file".
+Open the Windows Terminal settings JSON file. Press `Ctrl + Shift + ,`, or go to **Settings** > **Open JSON file**.
 
-Find the "profiles" > "defaults" section and add this:
+In the `profiles.defaults` section, add:
 
 ```json
 {
@@ -129,11 +129,11 @@ Find the "profiles" > "defaults" section and add this:
 }
 ```
 
-Save, and your terminal font will update.
+Save the file. The terminal font updates.
 
 ### Configure Visual Studio Code terminal to use a Nerd Font
 
-In Visual Studio Code, configure the integrated terminal to use the Nerd Font. Open settings (`Ctrl + ,`), search for "Integrated: Font Family", and replace the value with `MesloLGM Nerd Font`.
+Open the settings with `Ctrl + ,`. Search for **Integrated: Font Family**. Replace the value with `MesloLGM Nerd Font`.
 
 ### Configure PowerShell to use Oh My Posh
 
@@ -169,19 +169,19 @@ You should see your prompt change right away to something like this:
 
 Oh My Posh comes with several built-in themes. You can explore them in the {{< extlink href="https://ohmyposh.dev/docs/themes" >}}Oh My Posh themes documentation{{< /extlink >}}.
 
-Pick one you like, then reference it by name (no extension) in your PowerShell profile line. For example, if you like the minimalist "zash" theme, update the line to:
+Pick a theme and add its name, without the extension, to the line in your PowerShell profile. For example, for the minimalist `zash` theme, change the line to:
 
 ```powershell
 oh-my-posh init pwsh --strict --config "zash" | Invoke-Expression
 ```
 
-This downloads and caches the theme on shell start, so you'll need an internet connection the first time. If you'd rather keep a local copy to tweak, export it to a file instead:
+Oh My Posh downloads and caches the theme when the shell starts, so the first start needs an internet connection. To keep a local copy that you can edit, export the theme to a file:
 
 ```powershell
 oh-my-posh config export --config zash --output ~/zash.omp.json
 ```
 
-Then point your profile line to that file, `--config "~/zash.omp.json"`.
+Then change the profile line to use `--config "~/zash.omp.json"`.
 
 Save and reload:
 
@@ -193,7 +193,7 @@ Save and reload:
 {{< gallery-image src="images/windows-terminal-ohmyposh-zash.png" alt="PowerShell prompt with the Oh My Posh zash theme showing the user, current folder, and Git branch" >}}
 {{< /gallery >}}
 
-If you want to revert to the default theme, just use:
+To go back to the default theme, use:
 
 ```powershell
 oh-my-posh init pwsh --strict | Invoke-Expression
@@ -203,10 +203,10 @@ oh-my-posh init pwsh --strict | Invoke-Expression
 
 ### PSReadLine
 
-PSReadLine handles command line editing in PowerShell: syntax highlighting, history, suggestions, and keyboard shortcuts. PowerShell 7 already includes it, so there's nothing to install, and you get a lot without configuring anything:
+PSReadLine handles command-line editing in PowerShell, including syntax highlighting, history, suggestions, and keyboard shortcuts. PowerShell 7 includes it, so there is nothing to install. Without any configuration, you get:
 
 - Syntax highlighting for commands and arguments
-- Suggestions from your history as you type, press `Right arrow` to accept one
+- Suggestions from your history as you type. Press `Right arrow` to accept one
 - `Ctrl + R` to search your history
 - `Alt + H` to show help for the parameter under the cursor
 - `Ctrl + arrow keys` to move by words
@@ -232,9 +232,9 @@ Save and reload:
 . $PROFILE
 ```
 
-The first line turns off the beep, for example when you press Backspace on an empty line. The other two change the up and down arrows to search your history based on what you've already typed. Type `git`, press `Up`, and you'll only cycle through your previous `git` commands. On an empty line, the arrows work as usual.
+The first line turns off the beep, for example when you press Backspace on an empty line. The other two make the up and down arrows search your history for what you have already typed. Type `git` and press `Up`. You cycle through only your previous `git` commands. On an empty line, the arrows work as usual.
 
-Check all key bindings with:
+To list all key bindings, run:
 
 ```powershell
 Get-PSReadLineKeyHandler
@@ -274,7 +274,7 @@ Install with:
 winget install sharkdp.bat
 ```
 
-`bat` needs the Visual C++ Redistributable on Windows. If it doesn't start, install it with:
+`bat` needs the Visual C++ Redistributable on Windows. If it doesn't start, install the redistributable with:
 
 ```powershell
 winget install Microsoft.VCRedist.2015+.x64
@@ -316,10 +316,10 @@ See options and docs at the {{< extlink href="https://github.com/eza-community/e
 Make sure you've selected the Nerd Font in all your terminals. Sometimes you need to fully close and reopen apps for the font to apply.
 
 **Can't run scripts?**
-Ensure you've changed the execution policy with `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` and that you're using PowerShell, not CMD or Windows PowerShell. System-wide installs may require admin rights.
+Check that you changed the execution policy with `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` and that you're using PowerShell, not CMD or Windows PowerShell. System-wide installs may require admin rights.
 
 **Prompt not changing after setup?**
-Check that the Oh My Posh command is at the end of your `$PROFILE` file and that you have reloaded your profile (`. $PROFILE`). If you edited your profile but don't see changes, run `. $PROFILE` manually.
+Check that the Oh My Posh line is at the end of your `$PROFILE` file. Then reload the profile with `. $PROFILE`.
 
 ---
 

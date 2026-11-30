@@ -8,7 +8,7 @@ description: 'Cómo instalar WSL2 en Windows 10 u 11, crear tu usuario de Linux 
 slug: 'guide-enable-wsl2'
 ---
 
-Así es como configuro WSL2 en Windows hoy. La primera vez lo instalé en 2020, cuando el proceso era distinto, así que actualicé esta guía a como funciona ahora. WSL (Windows Subsystem for Linux) te deja correr Linux directo en Windows, y WSL2 es más rápido y funciona con más aplicaciones de Linux que la primera versión.
+Así es como configuro WSL2 en Windows hoy. La primera vez lo instalé en 2020, cuando el proceso era distinto, así que actualicé esta guía a como funciona ahora. WSL (Windows Subsystem for Linux) te deja correr Linux directo en Windows. WSL2 es más rápido que la primera versión y funciona con más aplicaciones de Linux.
 
 {{< gallery caption="Ubuntu 24.04 en WSL2" >}}
 {{< gallery-image src="images/wsl2-ubuntu-lts.webp" alt="Ejecutando Ubuntu dentro de Windows 11" >}}
@@ -16,9 +16,9 @@ Así es como configuro WSL2 en Windows hoy. La primera vez lo instalé en 2020, 
 
 ## Requisitos
 
-Necesitas por lo menos Windows 10 versión 2004 (la actualización de mayo de 2020) o Windows 11. Lo puedes revisar en `Settings` > `System` > `About`, en el panel `Windows specifications` de abajo.
+Necesitas Windows 11 o Windows 10 versión 2004 o posterior. La versión 2004 es la actualización de mayo de 2020. Para revisar tu versión, ve a **Settings** > **System** > **About**, en el panel **Windows specifications** de abajo.
 
-WSL2 también necesita la virtualización por hardware habilitada en el BIOS, que normalmente aparece como `Virtualization Technology` o `VTx`.
+WSL2 también necesita la virtualización por hardware habilitada en el BIOS, que normalmente aparece como **Virtualization Technology** o **VTx**.
 
 ## Instalación
 
@@ -86,7 +86,7 @@ Cuando termine la instalación, abre la distribución (Ubuntu por defecto) desde
 - Son solo para esa distribución y no tienen nada que ver con tu cuenta de Windows.
 - Mientras escribes la contraseña no aparece nada en pantalla. Es normal.
 - Ese usuario queda como el predeterminado y entra solo cuando abres la distribución.
-- Tiene permisos de administrador con `sudo`.
+- Ese usuario tiene permisos de administrador con `sudo`.
 - Cada distribución tiene sus propios usuarios, así que te toca crear uno cada vez que agregas, reinstalas o reseteas una.
 
 ### Cambia o restablece tu contraseña
@@ -99,33 +99,31 @@ passwd
 
 Te pide la contraseña actual y luego la nueva dos veces.
 
-Si se te olvidó:
+Si se te olvidó, restablécela como root:
 
-- Abre PowerShell y entra a tu distribución por defecto como root:
+1. En PowerShell, abre tu distribución por defecto como root:
 
-```powershell
-wsl -u root
-```
+    ```powershell
+    wsl -u root
+    ```
 
-- Para una distribución que no es la predeterminada, usa su nombre (Debian en este ejemplo):
+    Para una distribución que no es la predeterminada, usa su nombre. Este ejemplo usa Debian:
 
-```powershell
-wsl -d Debian -u root
-```
+    ```powershell
+    wsl -d Debian -u root
+    ```
 
-- Ya como root, cambia la contraseña:
+2. Cambia la contraseña. Reemplaza `<username>` por la cuenta que quieres resetear:
 
-```bash
-passwd <username>
-```
+    ```bash
+    passwd <username>
+    ```
 
-donde `<username>` es la cuenta que quieres resetear.
+3. Escribe la nueva contraseña dos veces y, cuando te confirme el cambio, sal de WSL:
 
-- Escribe la nueva contraseña dos veces, y cuando te confirme el cambio, sal de WSL:
-
-```bash
-exit
-```
+    ```bash
+    exit
+    ```
 
 ## Actualiza los paquetes
 

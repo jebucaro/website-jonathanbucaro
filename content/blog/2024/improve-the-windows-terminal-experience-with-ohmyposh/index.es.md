@@ -9,7 +9,7 @@ description: 'Cómo configurar Windows Terminal, PowerShell 7 y Oh My Posh con u
 slug: 'improve-the-windows-terminal-experience-with-ohmyposh'
 ---
 
-Quería que mi terminal en Windows se viera bien y me mostrara más información de un vistazo, así que la configuré con PowerShell 7, Windows Terminal, Oh My Posh con una Nerd Font y unas cuantas herramientas de línea de comandos. Apunté los pasos para poder repetirlos, y para que tú también puedas, aunque nunca hayas personalizado una terminal.
+Quería que mi terminal en Windows se viera bien y me mostrara más información de un vistazo. La configuré con PowerShell 7, Windows Terminal, Oh My Posh con una Nerd Font y unas cuantas herramientas de línea de comandos. Apunté los pasos para poder repetirlos. Tú también puedes seguirlos, aunque nunca hayas personalizado una terminal.
 
 ## Instala PowerShell
 
@@ -37,9 +37,9 @@ winget install Microsoft.WindowsTerminal -s winget
 
 ### Deja Windows Terminal como terminal predeterminada
 
-Abre Windows Terminal, dale clic derecho a la barra de título (fuera de las pestañas) o a la flecha junto a la última pestaña, y entra a "Settings". También puedes usar `Ctrl + ,`.
+Abre Windows Terminal. Dale clic derecho a la barra de título fuera de las pestañas, o a la flecha junto a la última pestaña, y entra a **Settings**. También puedes usar `Ctrl + ,`.
 
-En la sección **Startup**, pon **PowerShell** como perfil predeterminado y **Windows Terminal** como aplicación de terminal predeterminada, y dale "Save".
+En la sección **Startup**, pon **Default profile** en **PowerShell** y **Default terminal application** en **Windows Terminal**. Luego dale **Save**.
 
 {{< gallery >}}
 {{< gallery-image src="images/windows-terminal-startup-configuration.png" alt="Configuración de inicio de Windows Terminal con PowerShell como perfil predeterminado y Windows Terminal como aplicación de terminal predeterminada" >}}
@@ -47,7 +47,7 @@ En la sección **Startup**, pon **PowerShell** como perfil predeterminado y **Wi
 
 ### Cambia la política de ejecución de scripts
 
-Por defecto, Windows de escritorio usa la política "Restricted", que deja correr comandos sueltos pero no scripts, y Oh My Posh necesita scripts. "RemoteSigned" deja correr scripts locales y solo pide que los descargados estén firmados, y para la mayoría de casos es suficiente.
+Por defecto, Windows de escritorio usa la política `Restricted`. Deja correr comandos sueltos pero no scripts, y Oh My Posh necesita scripts. La política `RemoteSigned` deja correr scripts locales y pide que estén firmados solo los descargados. Para la mayoría de casos es suficiente.
 
 Corre esto en PowerShell:
 
@@ -113,9 +113,9 @@ Las fuentes se instalan solo para tu usuario, así que no necesitas una terminal
 
 ### Usa la Nerd Font en Windows Terminal
 
-Abre el JSON de configuración de Windows Terminal con `Ctrl + Shift + ,` o desde "Settings > Open JSON file".
+Abre el JSON de configuración de Windows Terminal con `Ctrl + Shift + ,` o desde **Settings** > **Open JSON file**.
 
-En la sección "profiles" > "defaults", agrega esto:
+En la sección `profiles.defaults`, agrega:
 
 ```json
 {
@@ -133,7 +133,7 @@ Guarda y listo, la terminal ya usa la fuente nueva.
 
 ### Usa la Nerd Font en la terminal de VS Code
 
-En VS Code, abre la configuración (`Ctrl + ,`), busca "Integrated: Font Family" y cambia el valor a `MesloLGM Nerd Font`.
+Abre la configuración con `Ctrl + ,`. Busca **Integrated: Font Family** y cambia el valor a `MesloLGM Nerd Font`.
 
 ### Carga Oh My Posh en PowerShell
 
@@ -169,19 +169,19 @@ Deberías ver que tu prompt cambia de una vez a algo como esto:
 
 Oh My Posh trae varios temas. Los puedes ver en la {{< extlink href="https://ohmyposh.dev/docs/themes" >}}documentación de temas de Oh My Posh{{< /extlink >}}.
 
-Elige el que te guste y pon su nombre (sin extensión) en la línea de tu perfil de PowerShell. Por ejemplo, para el tema minimalista "zash", la línea queda así:
+Elige el que te guste y pon su nombre, sin la extensión, en la línea de tu perfil de PowerShell. Por ejemplo, para el tema minimalista `zash`, la línea queda así:
 
 ```powershell
 oh-my-posh init pwsh --strict --config "zash" | Invoke-Expression
 ```
 
-Así el tema se descarga y queda en caché al abrir la terminal, por eso la primera vez necesitas internet. Si prefieres tener una copia local para modificarla, expórtala a un archivo:
+Oh My Posh descarga el tema y lo guarda en caché al abrir la terminal, por eso la primera vez necesitas internet. Si prefieres tener una copia local para modificarla, exporta el tema a un archivo:
 
 ```powershell
 oh-my-posh config export --config zash --output ~/zash.omp.json
 ```
 
-Luego apunta la línea de tu perfil a ese archivo, `--config "~/zash.omp.json"`.
+Luego cambia la línea de tu perfil para que use `--config "~/zash.omp.json"`.
 
 Guarda y recarga:
 
@@ -203,10 +203,10 @@ oh-my-posh init pwsh --strict | Invoke-Expression
 
 ### PSReadLine
 
-PSReadLine es lo que maneja la edición de la línea de comandos en PowerShell: resaltado de sintaxis, historial, sugerencias y atajos de teclado. Ya viene con PowerShell 7, así que no tienes que instalar nada, y sin configurar nada ya te da bastante:
+PSReadLine maneja la edición de la línea de comandos en PowerShell, con resaltado de sintaxis, historial, sugerencias y atajos de teclado. Ya viene con PowerShell 7, así que no tienes que instalar nada. Sin configurar nada, ya te da esto:
 
 - Resaltado de sintaxis para comandos y argumentos
-- Sugerencias de tu historial mientras escribes, presiona `Right arrow` para aceptar una
+- Sugerencias de tu historial mientras escribes. Presiona `Right arrow` para aceptar una
 - `Ctrl + R` para buscar en tu historial
 - `Alt + H` para ver la ayuda del parámetro bajo el cursor
 - `Ctrl + arrow keys` para moverte por palabras
@@ -232,7 +232,7 @@ Guarda y recarga:
 . $PROFILE
 ```
 
-La primera línea quita el pitido, por ejemplo cuando le das Backspace a una línea vacía. Las otras dos hacen que las flechas arriba y abajo busquen en tu historial según lo que ya escribiste. Escribe `git`, dale `Up` y solo te van a salir tus comandos `git` anteriores. Con la línea vacía, las flechas funcionan normal.
+La primera línea quita el pitido, por ejemplo cuando le das Backspace a una línea vacía. Las otras dos hacen que las flechas arriba y abajo busquen en tu historial según lo que ya escribiste. Escribe `git` y dale `Up`. Solo te van a salir tus comandos `git` anteriores. Con la línea vacía, las flechas funcionan normal.
 
 Para ver todos los atajos:
 
@@ -274,7 +274,7 @@ Instálalo con:
 winget install sharkdp.bat
 ```
 
-`bat` necesita el Visual C++ Redistributable en Windows. Si no arranca, instálalo con:
+`bat` necesita el Visual C++ Redistributable en Windows. Si no arranca, instala el redistributable con:
 
 ```powershell
 winget install Microsoft.VCRedist.2015+.x64

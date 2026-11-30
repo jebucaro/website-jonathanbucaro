@@ -8,7 +8,7 @@ description: 'How to install WSL2 on Windows 10 or 11, create your Linux user, a
 slug: 'guide-enable-wsl2'
 ---
 
-This is how I set up WSL2 on Windows today. I first installed it in 2020, when the process was different, so I've updated this guide to match how it works now. WSL (Windows Subsystem for Linux) lets you run Linux directly on Windows, and WSL2 is faster and works with more Linux apps than the first version.
+This is how I set up WSL2 on Windows today. I first installed it in 2020, when the process was different, so I've updated this guide to match how it works now. WSL (Windows Subsystem for Linux) lets you run Linux directly on Windows. WSL2 is faster than the first version and works with more Linux apps.
 
 {{< gallery caption="Ubuntu 24.04 on WSL2" >}}
 {{< gallery-image src="images/wsl2-ubuntu-lts.webp" alt="Running Ubuntu inside Windows 11" >}}
@@ -16,9 +16,9 @@ This is how I set up WSL2 on Windows today. I first installed it in 2020, when t
 
 ## Requirements
 
-You need at least Windows 10 version 2004 (the May 2020 Update) or Windows 11. You can check it in `Settings` > `System` > `About`, in the `Windows specifications` panel near the bottom.
+You need Windows 11 or Windows 10 version 2004 or later. Version 2004 is the May 2020 Update. To check your version, go to **Settings** > **System** > **About**. Look in the **Windows specifications** panel near the bottom.
 
-WSL2 also needs hardware virtualization enabled in the BIOS, usually labeled `Virtualization Technology` or `VTx`.
+WSL2 also needs hardware virtualization enabled in the BIOS, usually labeled **Virtualization Technology** or **VTx**.
 
 ## Install
 
@@ -83,10 +83,10 @@ wsl --install -d <DistroName>
 
 When the install finishes, open the distribution (Ubuntu by default) from the Start menu and create a username and password. A few things to know:
 
-- They're only for that distribution and have nothing to do with your Windows account.
+- They apply only to that distribution and have nothing to do with your Windows account.
 - Nothing shows on screen while you type the password. That's normal.
-- This becomes the default user and logs in automatically when you open the distribution.
-- It has administrator rights through `sudo`.
+- The user becomes the default user and logs in automatically when you open the distribution.
+- The user has administrator rights through `sudo`.
 - Every distribution has its own users, so you create one each time you add, reinstall, or reset a distribution.
 
 ### Change or reset your password
@@ -99,37 +99,35 @@ passwd
 
 It asks for your current password, then the new one twice.
 
-If you forgot it:
+If you forgot it, reset it as root:
 
-- Open PowerShell and enter your default distribution as root:
+1. In PowerShell, open your default distribution as root:
 
-```powershell
-wsl -u root
-```
+    ```powershell
+    wsl -u root
+    ```
 
-- For a distribution that isn't your default, use its name (Debian in this example):
+    For another distribution, use its name. This example uses Debian:
 
-```powershell
-wsl -d Debian -u root
-```
+    ```powershell
+    wsl -d Debian -u root
+    ```
 
-- As root, reset the password:
+2. Reset the password. Replace `<username>` with the account you want to reset:
 
-```bash
-passwd <username>
-```
+    ```bash
+    passwd <username>
+    ```
 
-where `<username>` is the account you want to reset.
+3. Enter the new password twice. When Linux confirms the change, leave WSL:
 
-- Enter the new password twice, and when it confirms the change, leave WSL:
-
-```bash
-exit
-```
+    ```bash
+    exit
+    ```
 
 ## Update and upgrade packages
 
-Windows doesn't update your Linux distributions for you, so do it yourself every now and then. On Ubuntu or Debian:
+Windows doesn't update your Linux distributions. Update them regularly. On Ubuntu or Debian, run:
 
 ```bash
 sudo apt update && sudo apt upgrade
@@ -143,7 +141,7 @@ If you use VS Code, install the {{< extlink href="https://marketplace.visualstud
 {{< gallery-image src="images/wsl-extension.webp" alt="Extension for Visual Studio Code to enable the integration with WSL" >}}
 {{< /gallery >}}
 
-Restart VS Code after installing it. Then, from any folder in WSL, open it with:
+Restart VS Code after you install the extension. Then, in a WSL terminal, go to a folder and run:
 
 ```bash
 code .
