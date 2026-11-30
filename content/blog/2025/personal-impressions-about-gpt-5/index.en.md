@@ -6,12 +6,12 @@ lastmod: 2025-11-26
 image: 'images/cover.png'
 tags: [ai-tools, gpt-5, productivity]
 draft: false
-description: 'Sharing my GPT-5 experiences: better prompting techniques and an experiment switching from subscriptions to API usage with cost comparisons'
+description: 'How I changed my prompts for GPT-5, and what happened when we replaced ChatGPT subscriptions with API usage.'
 ---
 
 When GPT-5 came out, prompts that worked fine with GPT-4 started giving worse answers, and I had to rethink how I wrote mine. The model overthought simple requests, made tool calls nobody asked for, and the 80-messages-per-3-hours limit hit right when you needed it most. At home it was a different problem: my wife and I were both running into limits, and the obvious fix was a pile of $20 subscriptions.
 
-So I changed two things. I started structuring my prompts the way OpenAI says GPT-5 expects them, and we stopped paying for subscriptions and moved to the APIs. This post covers both. The meme pretty much sums up how the launch felt:
+So I changed two things. I started structuring my prompts the way OpenAI says GPT-5 expects them, and we stopped paying for subscriptions and moved to the APIs. This post covers both. The meme sums up how the launch felt:
 
 {{< gallery caption="You vote for GPT-5 or GPT-4o via Reddit" >}}
 {{< gallery-image src="images/ac3wmuabekif1.webp" alt="Comparing two different GPT models and their responses in a funny meme way" >}}
@@ -50,7 +50,7 @@ In exchange, we manage our own API keys and billing, the initial setup takes 15-
 
 ## Prompts that work better with GPT-5
 
-GPT-5 does what you ask, very literally, so it rewards prompts that read more like a spec than a casual request. OpenAI's Prompt Optimizer makes that obvious: it takes `Write an article explaining the importance of embracing change.` and expands it into seven sections, from Role and Objective to Stop Conditions. No wonder people were struggling.
+GPT-5 does exactly what you ask, so it rewards prompts that read more like a spec than a casual request. OpenAI's Prompt Optimizer makes that obvious: it takes `Write an article explaining the importance of embracing change.` and expands it into seven sections, from Role and Objective to Stop Conditions. No wonder people were struggling.
 
 {{< gallery caption="Prompt Optimizer in action" >}}
 {{< gallery-video src="images/prompt-optimizer-3-22s.webm" alt="OpenAI's Prompt Optimizer Demo." width="960" height="485" >}}
@@ -172,10 +172,10 @@ If you only try one thing, run your three most-used prompts through the optimize
 
 ## Resources
 
-- **{{< extlink href="https://cookbook.openai.com/examples/gpt-5/gpt-5_prompting_guide" >}}GPT-5 Prompting Guide{{< /extlink >}}**: OpenAI's guidance for agentic tasks, coding, and controlling the model's behavior.
-- **{{< extlink href="https://platform.openai.com/chat/edit?models=gpt-5&optimize=true" >}}Prompt Optimizer{{< /extlink >}}**: finds contradictions and missing format specs in your prompts, inside the Playground.
-- **{{< extlink href="https://cookbook.openai.com/examples/gpt-5/prompt-optimization-cookbook" >}}Optimization Cookbook{{< /extlink >}}**: before-and-after examples.
-- **{{< extlink href="https://x.com/OpenAIDevs/status/1956438999364768225" >}}GPT-5 for Developers{{< /extlink >}}**: six coding tips from OpenAI Developers on X.
+- {{< extlink href="https://cookbook.openai.com/examples/gpt-5/gpt-5_prompting_guide" >}}GPT-5 Prompting Guide{{< /extlink >}}: OpenAI's guidance for agentic tasks, coding, and controlling the model's behavior.
+- {{< extlink href="https://platform.openai.com/chat/edit?models=gpt-5&optimize=true" >}}Prompt Optimizer{{< /extlink >}}: finds contradictions and missing format specs in your prompts, inside the Playground.
+- {{< extlink href="https://cookbook.openai.com/examples/gpt-5/prompt-optimization-cookbook" >}}Optimization Cookbook{{< /extlink >}}: before-and-after examples.
+- {{< extlink href="https://x.com/OpenAIDevs/status/1956438999364768225" >}}GPT-5 for Developers{{< /extlink >}}: six coding tips from OpenAI Developers on X.
 
 ---
 

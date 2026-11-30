@@ -8,7 +8,7 @@ description: 'Obtuve mi primera certificación de Scrum: Scrum Master Certified 
 slug: 'scrum-master-certified'
 ---
 
-Empecé el 2019 con el pie derecho al obtener mi primera certificación de Scrum: **Scrum Master Certified (SMC)**, emitida por {{< extlink href="https://www.scrumstudy.com/" >}}SCRUMstudy{{< /extlink >}}.
+Empecé el 2019 con el pie derecho al obtener mi primera certificación de Scrum: Scrum Master Certified (SMC), emitida por {{< extlink href="https://www.scrumstudy.com/" >}}SCRUMstudy{{< /extlink >}}.
 
 Decidí buscar esta certificación porque quería profundizar en marcos de trabajo para la gestión ágil de proyectos y mejorar el desempeño de mis equipos. Aunque siempre es bienvenido que se abran nuevas oportunidades profesionales y mejoras salariales, mi motivación principal fue aprender a gestionar proyectos de una forma más rápida y colaborativa, y facilitar resultados de mayor valor para los interesados.
 
@@ -16,15 +16,15 @@ Decidí buscar esta certificación porque quería profundizar en marcos de traba
 >
 > <cite>Paulo Coelho</cite>
 
-## Sobre esta certificación: el enfoque de SCRUMstudy
+## Sobre esta certificación
 
-A diferencia de otras certificaciones de Scrum que se alinean muy de cerca con la **Scrum Guide** de Scrum.org u organizaciones como Scrum Alliance y Scrum Inc., la certificación de SCRUMstudy se basa en el **Scrum Body of Knowledge (SBOK™ Guide)**. Este marco de trabajo es más prescriptivo y detallado en cuanto a roles, procesos y prácticas de gestión adaptadas a entornos de proyecto.
+Otras certificaciones de Scrum siguen la Scrum Guide de Scrum.org, Scrum Alliance o Scrum Inc. La de SCRUMstudy se basa en el Scrum Body of Knowledge (SBOK™ Guide). Es más prescriptiva y detallada en cuanto a roles, procesos y prácticas de gestión para entornos de proyecto.
 
-Este enfoque ofrece una comprensión completa de los principios de Scrum aplicados en una amplia gama de industrias y proyectos. Complementa la flexibilidad de la Scrum Guide con marcos prácticos para implementación, gobierno y escalamiento. Es especialmente útil para profesionales que buscan metodologías ágiles más estructuradas y alineadas con estándares organizacionales.
+Cubre cómo se aplica Scrum en distintas industrias y proyectos, y agrega guías prácticas de implementación, gobierno y escalamiento que la Scrum Guide deja abiertas. Sirve para quienes buscan un método ágil más estructurado y alineado con estándares organizacionales.
 
 ## Reflexiones del camino
 
-Obtener la acreditación Scrum Master Certified es el resultado de aprender principios ágiles con un enfoque claro y estructurado. Me dio el conocimiento para apoyar a los equipos, impulsar la mejora continua y ayudarlos a entregar valor con más enfoque.
+Obtuve la acreditación Scrum Master Certified al aprender principios ágiles con un enfoque claro y estructurado. Me dio el conocimiento para apoyar a los equipos, impulsar la mejora continua y ayudarlos a entregar valor con más enfoque.
 
 El marco de SCRUMstudy enfatiza procesos claros y roles bien definidos, y muestra cómo aplicar conceptos de Scrum en situaciones reales de trabajo, algo que importa cuando usas Agile a mayor escala.
 

@@ -1,5 +1,5 @@
 ---
-title: 'Get contact’s profile picture inside ManyChat'
+title: "Get contact's profile picture inside ManyChat"
 slug: 'get-contacts-profile-picture-inside-manychat'
 date: 2021-12-08T17:09:10-06:00
 image: 'images/cover.png'
@@ -10,7 +10,7 @@ description: 'Get the profile picture of your ManyChat contacts. One simple acti
 
 This is the documentation for Monet, a small ManyChat app I built to get your contacts' profile picture with one action, without setting up an external request yourself.
 
-Monet calls ManyChat's API (`fb/subscriber/getInfo`), so you need a ManyChat Pro account, and it counts against {{< extlink href="https://support.manychat.com/support/solutions/articles/36000070776-manychat-api#Is-there-any-limit-to-a-number-of-API-calls%3F" >}}ManyChat’s API limits{{< /extlink >}}: 10 requests per second for that endpoint.
+Monet calls ManyChat's API (`fb/subscriber/getInfo`), so you need a ManyChat Pro account, and it counts against {{< extlink href="https://support.manychat.com/support/solutions/articles/36000070776-manychat-api#Is-there-any-limit-to-a-number-of-API-calls%3F" >}}ManyChat's API limits{{< /extlink >}}: 10 requests per second for that endpoint.
 
 That's enough for most bots, just be careful if you're doing something massive.
 
@@ -37,23 +37,23 @@ I built Monet as a small project to learn how ManyChat apps work, and the source
 
 ---
 
-## Terms and Conditions
+## Terms and conditions
 
-The «Monet App» is provided to you on an «as is» and «as available» basis without warranties or representations of any kind, express or implied. You as the user are the sole responsible for the use of the ManyChat’s API Key, what operations you do with it, and where you use it. You are aware of the limits and restrictions of using ManyChat’s API and the availability of their services. You also realize that ManyChat will stop your automations if an HTTP Error occurs.
+The "Monet App" is provided to you on an "as is" and "as available" basis without warranties or representations of any kind, express or implied. You as the user are the sole responsible for the use of the ManyChat's API Key, what operations you do with it, and where you use it. You are aware of the limits and restrictions of using ManyChat's API and the availability of their services. You also realize that ManyChat will stop your automations if an HTTP Error occurs.
 
 IN NO EVENT WILL JONATHAN BÚCARO BE LIABLE TO YOU OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFIT, LOST REVENUE, LOSS OF DATA, OR OTHER DAMAGES ARISING FROM YOUR USE OF THE SITE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
 ---
 
-## Privacy Policy
+## Privacy policy
 
-The «Monet App» does not track data. It’s a bridge or an interface for your ManyChat Flows to consume ManyChat’s API.
+The "Monet App" does not track data. It is an interface your ManyChat flows use to call ManyChat's API.
 
 ---
 
-## Initial Setup
+## Initial setup
 
-Go to your **ManyChat Settings > Extensions > API**. If you haven’t generated an API Key, click the **Generate Your API Key** button (1) and copy the contents of the **Get API Key** field (2). If you have previously generated your API Key, just copy it from the **Get API Key** field (2).
+Go to your **ManyChat Settings > Extensions > API**. If you haven't generated an API Key, click the **Generate Your API Key** button (1) and copy the contents of the **Get API Key** field (2). If you have previously generated your API Key, just copy it from the **Get API Key** field (2).
 
 {{< gallery caption="ManyChat: Generate your API Key" >}}
 {{< gallery-image src="images/monet-setup-api-1.webp" alt="ManyChat settings screen showing the option to generate an API key." >}}
@@ -77,7 +77,7 @@ Now go to **ManyChat Settings > Extensions > Apps** and select the **Monet** App
     - Telegram: 640×640 px
 - ManyChat controls when the photo is obtained, when it is updated and in what channels is available.
 
-#### Output Fields
+#### Output fields
 
 <div class="table-container">
   <table>
@@ -88,10 +88,10 @@ Now go to **ManyChat Settings > Extensions > Apps** and select the **Monet** App
 
 #### Tip
 
-It’s safer to validate if the CUF has some value in it. If not, the following causes are the most common:
+It's safer to validate if the CUF has some value in it. If not, the following causes are the most common:
 
-- An error occurred while consuming ManyChat’s API
-- The profile picture attribute isn’t available in the channel you are using
+- An error occurred while consuming ManyChat's API
+- The profile picture attribute isn't available in the channel you are using
 
 Here's a basic flow using Monet:
 
@@ -105,7 +105,7 @@ The official ManyChat.com website can be found at {{< extlink href="https://many
 
 I named the app after the Urban Dictionary definition of Monet:
 
-> Like Monet’s paintings… Looks good from afar – but far from good close up
+> Like Monet's paintings… Looks good from afar, but far from good close up
 >
 > {{< extlink href="https://www.urbandictionary.com/define.php?term=Monet" >}}Urban Dictionary{{< /extlink >}}
 

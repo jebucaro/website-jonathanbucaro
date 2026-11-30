@@ -28,7 +28,7 @@ talk:
 {{< gallery-image src="images/aws-community-day-2026-en.png" alt="AWS Community Day Guatemala 2026 speaker card for Jonathan Búcaro, Senior Software Engineer at HTEC, with the talk title Turn your Scripts and CLIs into AI-Native Tools using Skills." >}}
 {{< /gallery >}}
 
-I opened my talk at AWS Community Day Guatemala 2026 with a question that, coincidentally, was very similar to the one the event's keynote had opened with:
+I opened my talk at AWS Community Day Guatemala 2026 with a question similar to the one the event's keynote had opened with:
 
 > Who has felt that, if they aren't building an MCP server or using a giant Agent Framework, they've already fallen behind?
 
@@ -58,13 +58,9 @@ Result:   Real numbers + the command that was used
 
 That exercise saves you work later, because almost all of it carries straight into the skill: the parameters end up as flags, the user's phrases feed the trigger, and the steps turn into examples. You already have the tool, what the skill adds is knowing when and how to use it.
 
-## The four pillars
+## The four parts of a skill
 
-{{< gallery >}}
-{{< gallery-image src="images/four-pillars.jpg" alt="Worm's-eye view of four concrete pillars against a cloudy sky." >}}
-{{< /gallery >}}
-
-I boiled the process down to four pillars, and they work the same for a Python script, a Node CLI, or a bash wrapper around an internal API.
+I boiled the process down to four parts, and they work the same for a Python script, a Node CLI, or a bash wrapper around an internal API.
 
 ### 1. A deterministic CLI
 
@@ -120,7 +116,7 @@ description: Reporting tool.
 description: Generates order, sales, and user reports from the platform database. Use it when the user asks for metrics, reports, totals by date, or information about a specific customer that the platform doesn't show.
 ```
 
-The description works like SEO for your tool, except the reader is an agent. {{< extlink href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?hsLang=en" >}}Anthropic's guide to building skills{{< /extlink >}} has the rules I follow:
+The description decides whether the agent finds your tool. {{< extlink href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?hsLang=en" >}}Anthropic's guide to building skills{{< /extlink >}} has the rules I follow:
 
 - It says what the tool does, when to use it, and what its main capabilities are.
 - It includes phrases a user would really say, and file types if they're relevant.
@@ -128,7 +124,7 @@ The description works like SEO for your tool, except the reader is an agent. {{<
 - The `name` is kebab-case, matches the folder name, and doesn't include "claude" or "anthropic".
 - If the skill fires where it shouldn't, it carries negative triggers like "Do NOT use for general finance questions".
 
-### 3. Examples that show the way
+### 3. Examples with commands and expected output
 
 Examples teach the agent how your tool gets used. Each one has three parts: the request a user would make, the exact command with its flags, and the expected output, so the agent can tell when something went wrong.
 
@@ -214,7 +210,7 @@ pokecli install --skills
 {{< gallery-image src="images/pokecli-install-skills.png" alt="Install pokecli skills using the install command." >}}
 {{< /gallery >}}
 
-The `install --skills` command doesn't generate anything new: the `SKILL.md` and its reference files ship inside the package, and all it does is copy them into `~/.claude/skills/pokecli/`, so you don't need the repo checked out. You could copy the files by hand, but I added the command so the example is easy to try.
+The `install --skills` command doesn't generate anything new. The `SKILL.md` and its reference files ship inside the package, and the command only copies them into `~/.claude/skills/pokecli/`, so you don't need the repo checked out. You could copy the files by hand, but I added the command so the example is easy to try.
 
 All 18 resources use the same three commands (`get`, `list`, and `search`), and there are six task commands, like `moves`, `can-learn`, and `sprite`, for questions that a single record can't answer. Knowing that structure is enough for the skill to find the right command.
 
@@ -234,7 +230,7 @@ Once it's installed, Claude Code knows when to reach for `pokecli` and which com
 {{< gallery-image src="images/pokecli-help.png" alt="Windows Terminal showing the result of running pokecli's help command" >}}
 {{< /gallery >}}
 
-The `SKILL.md` in the repo is 192 lines, and you can see all four pillars in it. These are the parts worth a closer look.
+The `SKILL.md` in the repo is 192 lines, and all four parts show up in it. These are the sections worth a closer look.
 
 ### Frontmatter and the whole grammar
 
@@ -287,7 +283,7 @@ This is what you get with no `--format` (TOON):
 - Every response ends with `help[]` hints naming valid follow-up commands
 ```
 
-The `help[]` hints are what I like most. `pokecli get pokemon pikachu` ends with `help[3]: pokecli moves pikachu,pokecli evolution pikachu,pokecli encounters pikachu`, so the output itself suggests the agent's next command. TOON exists because of the skill: when I wrote a rule about token cost, I realized the tool didn't have any output format worth recommending.
+The `help[]` hints are what I like most. `pokecli get pokemon pikachu` ends with `help[3]: pokecli moves pikachu,pokecli evolution pikachu,pokecli encounters pikachu`, so the output itself suggests the agent's next command. TOON exists because of the skill. When I wrote a rule about token cost, I realized the tool didn't have any output format worth recommending.
 
 ### One command path per behavior
 
@@ -319,7 +315,7 @@ Here's a real session in Claude Code, where I asked for Pikachu's stats and then
 
 ## When is a skill done?
 
-A skill is done when you've tested it, and there are two things to test. The first is triggering: the skill should load for obvious requests and for paraphrases, and stay out of the way for unrelated ones. A good goal is getting around 90% right across 10 to 20 phrases. For pokecli, the phrases could look like this:
+A skill is done when you've tested it, and there are two things to test. The first is triggering. The skill should load for obvious requests and for paraphrases, and stay out of the way for unrelated ones. A good goal is getting around 90% right across 10 to 20 phrases. For pokecli, the phrases could look like this:
 
 {{< checklist >}}
 {{< checklist-section title="Should trigger" >}}
@@ -407,7 +403,5 @@ Which script are you going to convert first? Message me on {{< extlink href="htt
 ---
 
 Photo by {{< extlink href="https://unsplash.com/@jmanalog?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Jay{{< /extlink >}} on {{< extlink href="https://unsplash.com/photos/shallow-focus-photo-of-pokeball-dkFJST9zZZo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
-
-Photo by {{< extlink href="https://unsplash.com/@davideragusa?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}davide ragusa{{< /extlink >}} on {{< extlink href="https://unsplash.com/photos/worms-eye-view-of-four-stone-structures-during-daytime-slgtMF8EjYE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
 
 Pokémon and Pokémon character names are trademarks of Nintendo.

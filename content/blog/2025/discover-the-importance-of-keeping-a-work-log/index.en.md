@@ -4,7 +4,7 @@ date: 2025-02-04T17:07:47-06:00
 image: 'images/cover.png'
 tags: [productivity]
 draft: false
-description: 'Find out how keeping a work log can help you stay organized, boost your productivity, and stand out on your team.'
+description: 'How a daily work log helped me with a restructure report, a raise request, and a client timesheet, plus my Obsidian setup.'
 slug: 'discover-the-importance-of-keeping-a-work-log'
 ---
 
@@ -33,13 +33,13 @@ Use whatever is quick to update and easy to search: a paper notebook, Notion, an
 
 ## My Obsidian setup
 
-`Obsidian` is a free, private writing app, and you can use it for anything, including commercial work. My template is a simplified version of the one **Dann Berg** shares in {{< extlink href="https://dannb.org/blog/2022/obsidian-daily-note-template/" >}}My Obsidian Daily Note Template{{< /extlink >}}, adapted for work logs.
+`Obsidian` is a free, private writing app, and you can use it for anything, including commercial work. My template is a simplified version of the one Dann Berg shares in {{< extlink href="https://dannb.org/blog/2022/obsidian-daily-note-template/" >}}My Obsidian Daily Note Template{{< /extlink >}}, adapted for work logs.
 
 ### Create a vault
 
 Install `Obsidian` and create a vault for your work log.
 
-{{< gallery caption="Obsidian - Obsidian - Create a Vault" >}}
+{{< gallery caption="Obsidian - Create a Vault" >}}
 {{< gallery-image src="images/obsidian.webp" alt="Welcome screen on Obsidian showing different options, highlighting the option to create a new vault." >}}
 {{< gallery-image src="images/obsidian-create-vault.webp" alt="Options inside 'Create a new vault' in Obsidian, where you set the vault name and location." >}}
 {{< /gallery >}}

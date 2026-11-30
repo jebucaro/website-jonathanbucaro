@@ -1,16 +1,17 @@
 ---
 title: 'Kanban Coaching Professional'
 date: 2026-02-11T16:49:22+00:00
-description: 'Obtuve la credencial Kanban Coaching Professional (KCP) de Kanban University, fortaleciendo mi capacidad para guiar a equipos y organizaciones a través del cambio evolutivo usando el Kanban Maturity Model.'
+description: 'Obtuve la credencial Kanban Coaching Professional (KCP) de Kanban University, que cubre cómo guiar equipos a través del cambio con el Kanban Maturity Model.'
 draft: false
 tags: [personal, kanban]
 image: 'images/cover.png'
-slug: 'kanban-coaching-profesional'
+slug: 'kanban-coaching-professional'
+aliases: ['/blog/kanban-coaching-profesional/']
 ---
 
 ## Kanban Coaching Professional
 
-Me alegra compartir que obtuve la credencial Kanban Coaching Professional (KCP) de Kanban University.
+Obtuve la credencial Kanban Coaching Professional (KCP) de Kanban University.
 
 {{< extlink href="https://edu.kanban.university/user/81745/11/qualification-certificate/" >}}Descarga el certificado - KCP{{< /extlink >}}
 
@@ -18,7 +19,7 @@ Me alegra compartir que obtuve la credencial Kanban Coaching Professional (KCP) 
 
 El Kanban Coaching Professional es una credencial de nivel avanzado de Kanban University. Va más allá de diseñar y mejorar sistemas Kanban, y certifica la capacidad de guiar a organizaciones a través del cambio evolutivo usando el Kanban Maturity Model (KMM).
 
-El KMP te enseña cómo funciona Kanban. El KCP te enseña _cómo guiar a una organización a través de una transformación significativa y duradera_: comprender la resistencia, aprovechar la influencia y diseñar el cambio como una serie de experimentos seguros, en lugar de implementaciones grandes y riesgosas.
+El KMP te enseña cómo funciona Kanban. El KCP te enseña cómo guiar a una organización a través del cambio. Eso significa comprender la resistencia, usar la influencia y manejar el cambio como una serie de experimentos pequeños y seguros, en lugar de una implementación grande y riesgosa.
 
 ### El camino hacia el KCP
 
@@ -32,13 +33,13 @@ Después de completar los cuatro cursos (KSD, KSI, KMM y KC), aprobé el KCP Cre
 
 ### Por qué esto importa para un ingeniero en sistemas
 
-La ingeniería de software es fundamentalmente una actividad de equipo. Los mayores desafíos que enfrento a diario no son técnicos, tienen que ver con el flujo: cómo se mueve el trabajo a través de un sistema de personas, cómo los equipos coordinan las entregas entre sí, y cómo las organizaciones responden a prioridades cambiantes.
+La ingeniería de software es una actividad de equipo. Los mayores desafíos que enfrento a diario no son técnicos, tienen que ver con el flujo: cómo se mueve el trabajo a través de un sistema de personas, cómo los equipos coordinan las entregas entre sí, y cómo las organizaciones responden a prioridades cambiantes.
 
-El KCP me da una forma de abordar esos desafíos de manera sistemática:
+El KCP me da herramientas para esos desafíos:
 
-- **Ver el sistema, no solo el código.** El KMM aporta un vocabulario para entender en qué punto está un equipo en términos de madurez de procesos, y ayuda a identificar _por qué_ las cosas se sienten caóticas en lugar de solo reaccionar a los síntomas.
+- **Ver el sistema, no solo el código.** El KMM me da un vocabulario para entender en qué punto de madurez de procesos está un equipo, y me ayuda a identificar _por qué_ las cosas se sienten caóticas en lugar de solo reaccionar a los síntomas.
 - **Liderar el cambio sin autoridad.** Las herramientas de coaching me dan formas prácticas de proponer y experimentar con mejoras que respeten la cultura existente.
-- **Conectar equipos técnicos y no técnicos.** El enfoque en factores sociológicos y patrones de resistencia me da mejores herramientas para colaborar entre disciplinas, algo cada vez más importante en niveles senior.
+- **Trabajar con equipos técnicos y no técnicos.** El material sobre factores sociológicos y patrones de resistencia ayuda a colaborar entre disciplinas, algo que importa más en niveles senior.
 
 El KCP me ayuda a ser mejor ingeniero al convertirme en mejor pensador de sistemas, y "sistemas" aquí significa los humanos, no solo los técnicos.
 

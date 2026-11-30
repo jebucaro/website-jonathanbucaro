@@ -4,7 +4,7 @@ date: 2025-02-04T17:07:47-06:00
 image: 'images/cover.png'
 tags: [productivity]
 draft: false
-description: 'Descubre cómo llevar un registro de trabajo puede ayudarte a mantenerte organizado, aumentar tu productividad y destacar en tu equipo.'
+description: 'Cómo un registro de trabajo diario me ayudó con un reporte de reestructuración, un aumento y una hoja de tiempo, más mi configuración en Obsidian.'
 slug: 'discover-the-importance-of-keeping-a-work-log'
 ---
 
@@ -33,13 +33,13 @@ Usa lo que sea rápido de actualizar y fácil de buscar: un cuaderno, Notion, lo
 
 ## Mi configuración en Obsidian
 
-`Obsidian` es una app de escritura gratuita y privada, y la puedes usar para lo que sea, incluso para trabajo comercial. Mi plantilla es una versión simplificada de la que comparte **Dann Berg** en {{< extlink href="https://dannb.org/blog/2022/obsidian-daily-note-template/" >}}My Obsidian Daily Note Template{{< /extlink >}}, adaptada para un registro de trabajo.
+`Obsidian` es una app de escritura gratuita y privada, y la puedes usar para lo que sea, incluso para trabajo comercial. Mi plantilla es una versión simplificada de la que comparte Dann Berg en {{< extlink href="https://dannb.org/blog/2022/obsidian-daily-note-template/" >}}My Obsidian Daily Note Template{{< /extlink >}}, adaptada para un registro de trabajo.
 
 ### Crea un vault
 
 Instala `Obsidian` y crea un vault para tu registro de trabajo.
 
-{{< gallery caption="Obsidian - Obsidian - Crear un vault" >}}
+{{< gallery caption="Obsidian - Crear un vault" >}}
 {{< gallery-image src="images/obsidian.webp" alt="Pantalla de bienvenida de Obsidian mostrando diferentes opciones, resaltando la opción para crear un vault nuevo." >}}
 {{< gallery-image src="images/obsidian-create-vault.webp" alt="Opciones dentro de 'Create a new vault' en Obsidian, donde se define el nombre y la ubicación del vault." >}}
 {{< /gallery >}}

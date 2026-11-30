@@ -8,7 +8,7 @@ description: 'Mi segunda certificación de Scrum. Fui acreditado como Scrum Prod
 slug: 'scrum-product-owner-certified'
 ---
 
-Me alegra muchísimo iniciar el 2021 con la acreditación Scrum Product Owner Certified, respaldada por Scrumstudy. Todavía estamos en enero, ¿verdad?
+Inicié el 2021 con la acreditación Scrum Product Owner Certified, respaldada por SCRUMstudy. Todavía estamos en enero, ¿verdad?
 
 {{< gallery caption="SPOC - SCRUMstudy" >}}
 {{< gallery-image src="images/badge-SPOC.webp" alt="Insignia de SCRUMstudy para la certificación Scrum Product Owner Certified" >}}
@@ -24,15 +24,15 @@ Al momento de escribir esto, trabajo como Senior Development Engineer, y veo que
 
 ## Beneficios
 
-1. **Expansión de oportunidades profesionales**: Incrementa las oportunidades laborales y el potencial de un mejor salario gracias a la credencial adicional.
-2. **Mejora de habilidades y conocimientos**: Brinda conocimiento integral de metodologías Scrum, fortaleciendo las habilidades de gestión de proyectos.
-3. **Mejor gestión del producto**: Te da las habilidades necesarias para maximizar el valor del producto y alinear los esfuerzos del equipo con los objetivos del negocio.
-4. **Mejor colaboración del equipo**: Aumenta la productividad al asegurar que todos entiendan los objetivos del proyecto y su rol para alcanzarlos.
-5. **Mayor tasa de éxito del proyecto**: Ayuda a reducir la complejidad del proyecto y aumenta la probabilidad de éxito.
-6. **Desarrollo profesional**: Demuestra tu compromiso con el crecimiento profesional, haciéndote más atractivo para empleadores.
-7. **Oportunidades de networking**: Ofrece oportunidades para conectar con otros profesionales del área durante seminarios y clases de capacitación.
+1. Más oportunidades laborales y un mejor potencial salarial, gracias a la credencial adicional.
+2. Mayor conocimiento de Scrum, que ayuda en la gestión de proyectos.
+3. Las habilidades para maximizar el valor del producto y alinear el trabajo del equipo con los objetivos del negocio.
+4. Mejor colaboración en el equipo, porque todos entienden los objetivos del proyecto y su rol para alcanzarlos.
+5. Menos complejidad en los proyectos y una mayor tasa de éxito.
+6. Un compromiso visible con tu crecimiento profesional, que te hace más atractivo para los empleadores.
+7. Oportunidades de conocer a otros profesionales del área en seminarios y clases de capacitación.
 
 ## Posibles desventajas
 
-1. **Alejarse de habilidades técnicas**: Actuar como Product Owner puede distraer a un desarrollador senior de su enfoque principal, que es el desarrollo de software.
-2. **Conflictos de rol**: Pueden existir conflictos si un desarrollador senior también actúa como Product Owner, ya que estos roles tienen responsabilidades diferentes.
+1. El rol de Product Owner puede alejar a un desarrollador senior del desarrollo de software, que es su enfoque principal.
+2. Un desarrollador senior que también es Product Owner puede tener conflictos de rol, ya que ambos roles tienen responsabilidades diferentes.

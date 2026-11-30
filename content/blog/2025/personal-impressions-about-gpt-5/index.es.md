@@ -6,12 +6,12 @@ lastmod: 2025-11-26
 image: 'images/cover.png'
 tags: [ai-tools, gpt-5, productivity]
 draft: false
-description: 'Comparto mis experiencias con GPT-5: mejores técnicas de prompting y un experimento cambiando de suscripciones a uso por API con comparaciones de costo'
+description: 'Cómo cambié mis prompts para GPT-5 y qué pasó cuando reemplazamos las suscripciones de ChatGPT por uso de APIs.'
 ---
 
 Cuando salió GPT-5, los prompts que funcionaban bien con GPT-4 empezaron a dar peores respuestas, y me tocó replantear cómo escribía los míos. El modelo le daba demasiadas vueltas a cosas simples, hacía llamadas a herramientas que nadie le pidió, y el límite de 80 mensajes cada 3 horas te alcanzaba justo cuando más lo necesitabas. En la casa el problema era otro: mi esposa y yo chocábamos con los límites, y la solución obvia era pagar varias suscripciones de $20.
 
-Así que cambié dos cosas. Empecé a estructurar mis prompts como OpenAI dice que GPT-5 los espera, y dejamos de pagar suscripciones para pasarnos a las APIs. De eso se trata este post. El meme resume bastante bien cómo se sintió el lanzamiento:
+Así que cambié dos cosas. Empecé a estructurar mis prompts como OpenAI dice que GPT-5 los espera, y dejamos de pagar suscripciones para pasarnos a las APIs. De eso se trata este post. El meme resume cómo se sintió el lanzamiento:
 
 {{< gallery caption="Votas por GPT-5 o GPT-4o vía Reddit" >}}
 {{< gallery-image src="images/ac3wmuabekif1.webp" alt="Comparación divertida entre dos modelos GPT y sus respuestas" >}}
@@ -172,10 +172,10 @@ Si solo vas a probar una cosa, pasa tus tres prompts más usados por el optimize
 
 ## Recursos
 
-- **{{< extlink href="https://cookbook.openai.com/examples/gpt-5/gpt-5_prompting_guide" >}}GPT-5 Prompting Guide{{< /extlink >}}**: la guía de OpenAI para tareas agentic, programación y control del comportamiento del modelo.
-- **{{< extlink href="https://platform.openai.com/chat/edit?models=gpt-5&optimize=true" >}}Prompt Optimizer{{< /extlink >}}**: encuentra contradicciones y formatos faltantes en tus prompts, dentro del Playground.
-- **{{< extlink href="https://cookbook.openai.com/examples/gpt-5/prompt-optimization-cookbook" >}}Optimization Cookbook{{< /extlink >}}**: ejemplos de antes y después.
-- **{{< extlink href="https://x.com/OpenAIDevs/status/1956438999364768225" >}}GPT-5 for Developers{{< /extlink >}}**: seis tips de programación de OpenAI Developers en X.
+- {{< extlink href="https://cookbook.openai.com/examples/gpt-5/gpt-5_prompting_guide" >}}GPT-5 Prompting Guide{{< /extlink >}}: la guía de OpenAI para tareas agentic, programación y control del comportamiento del modelo.
+- {{< extlink href="https://platform.openai.com/chat/edit?models=gpt-5&optimize=true" >}}Prompt Optimizer{{< /extlink >}}: encuentra contradicciones y formatos faltantes en tus prompts, dentro del Playground.
+- {{< extlink href="https://cookbook.openai.com/examples/gpt-5/prompt-optimization-cookbook" >}}Optimization Cookbook{{< /extlink >}}: ejemplos de antes y después.
+- {{< extlink href="https://x.com/OpenAIDevs/status/1956438999364768225" >}}GPT-5 for Developers{{< /extlink >}}: seis tips de programación de OpenAI Developers en X.
 
 ---
 

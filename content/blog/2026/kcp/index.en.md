@@ -1,16 +1,17 @@
 ---
 title: 'Kanban Coaching Professional'
 date: 2026-02-11T16:49:22+00:00
-description: 'I earned the Kanban Coaching Professional (KCP) credential from Kanban University, advancing my ability to coach teams and organizations through evolutionary change using the Kanban Maturity Model.'
+description: 'I earned the Kanban Coaching Professional (KCP) credential from Kanban University, which covers coaching teams through change with the Kanban Maturity Model.'
 draft: false
 tags: [personal, kanban]
 image: 'images/cover.png'
-slug: 'kanban-coaching-profesional'
+slug: 'kanban-coaching-professional'
+aliases: ['/blog/kanban-coaching-profesional/']
 ---
 
 ## Kanban Coaching Professional
 
-I'm happy to share that I've earned the Kanban Coaching Professional (KCP) credential from Kanban University.
+I earned the Kanban Coaching Professional (KCP) credential from Kanban University.
 
 {{< extlink href="https://edu.kanban.university/user/81745/11/qualification-certificate/" >}}Download Certificate - KCP{{< /extlink >}}
 
@@ -18,7 +19,7 @@ I'm happy to share that I've earned the Kanban Coaching Professional (KCP) crede
 
 The Kanban Coaching Professional is an advanced-level credential from Kanban University. It goes beyond designing and improving Kanban systems and certifies the ability to coach organizations through evolutionary change using the Kanban Maturity Model (KMM).
 
-The KMP teaches you how Kanban works. The KCP teaches you _how to guide an organization through meaningful, lasting transformation:_ understanding resistance, leveraging influence, and designing change as a series of safe experiments rather than risky big-bang rollouts.
+The KMP teaches how Kanban works. The KCP teaches how to guide an organization through change. That means understanding resistance, using influence, and running change as a series of small, safe experiments instead of a risky big-bang rollout.
 
 ### The path to KCP
 
@@ -32,19 +33,19 @@ After completing all four courses (KSD, KSI, KMM, and KC), I passed the KCP Cred
 
 ### Why this matters for a systems engineer
 
-Software engineering is fundamentally a team activity. The biggest challenges I face daily aren't technical, they're about flow: how work moves through a system of people, how teams coordinate handoffs, and how organizations respond to changing priorities.
+Software engineering is a team activity. The biggest challenges I face daily aren't technical, they're about flow: how work moves through a system of people, how teams coordinate handoffs, and how organizations respond to changing priorities.
 
-The KCP gives me a way to approach those challenges systematically:
+The KCP gives me tools for those challenges:
 
-- **Seeing the system, not just the code.** The KMM provides a vocabulary for understanding where a team sits in terms of process maturity, helping identify _why_ things feel chaotic rather than just reacting to symptoms.
-- **Leading change without authority.** The coaching tools give me practical ways to propose and experiment with improvements that respect the existing culture.
-- **Bridging technical and non-technical teams.** The emphasis on sociological factors and resistance patterns gives me better tools for cross-discipline collaboration, something increasingly important at senior levels.
+- **Seeing the system, not just the code.** The KMM gives me a vocabulary for where a team sits in process maturity, which helps me work out _why_ things feel chaotic instead of reacting to symptoms.
+- **Leading change without authority.** The coaching tools give me practical ways to propose and test improvements that respect the existing culture.
+- **Working with technical and non-technical teams.** The material on sociological factors and resistance patterns helps with collaboration across disciplines, which matters more at senior levels.
 
 The KCP helps me be a better engineer by making me a better systems thinker, and "systems" here means the human ones, not just the technical ones.
 
 ## What's next?
 
-This certification completes the core Kanban credential path. I'm looking forward to applying these coaching and evolutionary change techniques in my day-to-day work and sharing what I learn along the way.
+This certification completes the core Kanban credential path. I plan to apply these coaching and evolutionary change techniques in my day-to-day work and write about what I learn.
 
 ---
 

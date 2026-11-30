@@ -28,7 +28,7 @@ talk:
 {{< gallery-image src="images/aws-community-day-2026.png" alt="Tarjeta de speaker de AWS Community Day Guatemala 2026 de Jonathan Búcaro, Senior Software Engineer en HTEC, con el título de la charla Convierte tus scripts y CLI en herramientas AI-Native usando Skills." >}}
 {{< /gallery >}}
 
-Abrí mi charla en AWS Community Day Guatemala 2026 con una pregunta que, coincidentemente, fue muy parecida a la que abrió el keynote del evento:
+Abrí mi charla en AWS Community Day Guatemala 2026 con una pregunta parecida a la que abrió el keynote del evento:
 
 > ¿Quién ha sentido que, si no está construyendo un servidor MCP o usando un Agent Framework gigante, ya se quedó atrás?
 
@@ -58,13 +58,9 @@ Resultado: Cifras reales + el comando usado
 
 Ese ejercicio te ahorra trabajo después, porque casi todo pasa directo al skill: los parámetros terminan siendo flags, las frases del usuario sirven para el trigger y los pasos se convierten en ejemplos. La herramienta ya la tienes, lo que el skill aporta es saber cuándo y cómo usarla.
 
-## Los cuatro pilares
+## Las cuatro partes de un skill
 
-{{< gallery >}}
-{{< gallery-image src="images/four-pillars.jpg" alt="Vista desde abajo de cuatro pilares de concreto contra un cielo nublado." >}}
-{{< /gallery >}}
-
-Resumí el proceso en cuatro pilares, y funcionan igual para un script de Python, un CLI de Node o un wrapper de bash sobre una API interna.
+Resumí el proceso en cuatro partes, y funcionan igual para un script de Python, un CLI de Node o un wrapper de bash sobre una API interna.
 
 ### 1. Un CLI determinista
 
@@ -120,7 +116,7 @@ description: Herramienta de reportes.
 description: Genera reportes de órdenes, ventas y usuarios desde la base de datos de la plataforma. Úsala cuando el usuario pida métricas, reportes, totales por fecha o información de un cliente específico que la plataforma no muestra.
 ```
 
-La description funciona como el SEO de tu herramienta, con la diferencia de que quien la lee es un agente. {{< extlink href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?hsLang=en" >}}La guía de Anthropic para construir skills{{< /extlink >}} tiene las reglas que sigo:
+La description decide si el agente encuentra tu herramienta. {{< extlink href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?hsLang=en" >}}La guía de Anthropic para construir skills{{< /extlink >}} tiene las reglas que sigo:
 
 - Dice qué hace, cuándo usarla y cuáles son sus capacidades principales.
 - Incluye frases que un usuario diría de verdad, y tipos de archivo si son relevantes.
@@ -128,7 +124,7 @@ La description funciona como el SEO de tu herramienta, con la diferencia de que 
 - El `name` va en kebab-case, coincide con el nombre de la carpeta y no incluye "claude" ni "anthropic".
 - Si el skill se activa donde no debe, lleva negative triggers como "NO usar para consultas generales de finanzas".
 
-### 3. Ejemplos que muestren el camino
+### 3. Ejemplos con comandos y salida esperada
 
 Los ejemplos le enseñan al agente cómo se usa tu herramienta. Cada uno tiene tres partes: lo que pediría el usuario, el comando exacto con sus flags y la salida esperada, para que el agente se dé cuenta cuando algo salió mal.
 
@@ -214,7 +210,7 @@ pokecli install --skills
 {{< gallery-image src="images/pokecli-install-skills.png" alt="Instalación de los skills de pokecli usando el comando install." >}}
 {{< /gallery >}}
 
-El comando `install --skills` no genera nada nuevo: el `SKILL.md` y sus archivos de referencia vienen dentro del paquete, y lo único que hace es copiarlos a `~/.claude/skills/pokecli/`, así que no necesitas clonar el repo. Podrías copiar los archivos a mano, pero agregué el comando para que el ejemplo fuera fácil de probar.
+El comando `install --skills` no genera nada nuevo. El `SKILL.md` y sus archivos de referencia vienen dentro del paquete, y el comando solo los copia a `~/.claude/skills/pokecli/`, así que no necesitas clonar el repo. Podrías copiar los archivos a mano, pero agregué el comando para que el ejemplo fuera fácil de probar.
 
 Los 18 recursos usan los mismos tres comandos (`get`, `list` y `search`), y hay seis comandos de tarea, como `moves`, `can-learn` y `sprite`, para preguntas que no se responden con un solo registro. Con conocer esa estructura, el skill ya puede dar con el comando correcto.
 
@@ -234,7 +230,7 @@ Ya instalado, Claude Code sabe cuándo usar `pokecli` y qué comando responde ca
 {{< gallery-image src="images/pokecli-help.png" alt="Windows Terminal mostrando el resultado del comando de ayuda de pokecli" >}}
 {{< /gallery >}}
 
-El `SKILL.md` del repo tiene 192 líneas y en él se ven los cuatro pilares. Estas son las partes que vale la pena ver con calma.
+El `SKILL.md` del repo tiene 192 líneas y en él aparecen las cuatro partes. Estas son las secciones que vale la pena ver con calma.
 
 ### Frontmatter y la gramática completa
 
@@ -287,7 +283,7 @@ This is what you get with no `--format` (TOON):
 - Every response ends with `help[]` hints naming valid follow-up commands
 ```
 
-Los hints de `help[]` son lo que más me gusta. `pokecli get pokemon pikachu` termina con `help[3]: pokecli moves pikachu,pokecli evolution pikachu,pokecli encounters pikachu`, así que la misma salida le sugiere al agente el siguiente comando. TOON existe precisamente por el skill: cuando escribí una regla sobre el costo en tokens, me di cuenta de que la herramienta no tenía ningún formato de salida que valiera la pena recomendar.
+Los hints de `help[]` son lo que más me gusta. `pokecli get pokemon pikachu` termina con `help[3]: pokecli moves pikachu,pokecli evolution pikachu,pokecli encounters pikachu`, así que la misma salida le sugiere al agente el siguiente comando. TOON existe precisamente por el skill. Cuando escribí una regla sobre el costo en tokens, me di cuenta de que la herramienta no tenía ningún formato de salida que valiera la pena recomendar.
 
 ### Un solo camino por comportamiento
 
@@ -319,7 +315,7 @@ Esta es una sesión real en Claude Code, donde pedí las estadísticas de Pikach
 
 ## ¿Cuándo está listo un skill?
 
-Un skill está listo cuando lo probaste, y hay dos cosas que probar. La primera es la activación: el skill tiene que cargarse con peticiones obvias y con paráfrasis, y no activarse con las que no tienen relación. Una buena meta es acertar en un 90% de 10 a 20 frases. Para pokecli, las frases podrían verse así:
+Un skill está listo cuando lo probaste, y hay dos cosas que probar. La primera es la activación. El skill tiene que cargarse con peticiones obvias y con paráfrasis, y no activarse con las que no tienen relación. Una buena meta es acertar en un 90% de 10 a 20 frases. Para pokecli, las frases podrían verse así:
 
 {{< checklist >}}
 {{< checklist-section title="Debería activarlo" >}}
@@ -407,7 +403,5 @@ Cerré la charla diciendo que nadie se quedó atrás, porque los scripts que ya 
 ---
 
 Foto de {{< extlink href="https://unsplash.com/@jmanalog?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Jay{{< /extlink >}} en {{< extlink href="https://unsplash.com/photos/shallow-focus-photo-of-pokeball-dkFJST9zZZo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
-
-Foto de {{< extlink href="https://unsplash.com/@davideragusa?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}davide ragusa{{< /extlink >}} en {{< extlink href="https://unsplash.com/photos/worms-eye-view-of-four-stone-structures-during-daytime-slgtMF8EjYE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
 
 Pokémon y los nombres de los personajes de Pokémon son marcas registradas de Nintendo.
