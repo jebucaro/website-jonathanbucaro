@@ -55,3 +55,4 @@ tmpclaude-*-cwd
 .impeccable/audit/
 .impeccable/critique/
 .impeccable/hook.cache.json
+*:Zone.Identifier
