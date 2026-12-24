@@ -1,0 +1,104 @@
+{
+    "title": "Banguat MCP server with Claude Code",
+    "tool": "claude_code",
+    "messages": [
+        {
+            "role": "user",
+            "content": "what is the current exchange rate for usd in guatemala"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "name": "ToolSearch",
+                    "class": "tool",
+                    "preview": "{\"query\":\"select:mcp__banguat__get_rate\"}",
+                    "input": "{\n  \"query\": \"select:mcp__banguat__get_rate\"\n}"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "name": "mcp__banguat__get_rate",
+                    "class": "mcp",
+                    "preview": "{\"currency\":\"usd\"}",
+                    "input": "{\n  \"currency\": \"usd\"\n}",
+                    "output": "{\"currency\":2,\"currencyAlias\":\"USD\",\"date\":\"2026-12-04\",\"buy\":7.65405,\"sell\":7.65405}"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": "As of today, 2026-12-04, the Banco de Guatemala (Banguat) rate is **Q7.65405 per US$1**.\n\nBanguat lists the same figure for buy and sell, so it's a reference rate. Banks and exchange houses will usually buy dollars for less and sell them for more."
+        },
+        {
+            "role": "user",
+            "content": "how has the usd exchange rate changed in the last week"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "name": "ToolSearch",
+                    "class": "tool",
+                    "preview": "{\"query\":\"select:mcp__banguat__get_rate_history\"}",
+                    "input": "{\n  \"query\": \"select:mcp__banguat__get_rate_history\"\n}"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "name": "mcp__banguat__get_rate_history",
+                    "class": "mcp",
+                    "preview": "{\"currency\":\"usd\",\"since\":\"2026-11-27\"}",
+                    "input": "{\n  \"currency\": \"usd\",\n  \"since\": \"2026-11-27\"\n}",
+                    "output": "{\"currency\":2,\"currencyAlias\":\"USD\",\"count\":10,\"history\":[{\"date\":\"2026-11-27\",\"buy\":7.65281,\"sell\":7.65281},{\"date\":\"2026-11-28\",\"buy\":7.65281,\"sell\":7.65281},{\"date\":\"2026-11-29\",\"buy\":7.65281,\"sell\":7.65281},{\"date\":\"2026-11-30\",\"buy\":7.64661,\"sell\":7.64661},{\"date\":\"2026-12-01\",\"buy\":7.64909,\"sell\":7.64909},{\"date\":\"2026-12-02\",\"buy\":7.65224,\"sell\":7.65224},{\"date\":\"2026-12-03\",\"buy\":7.65528,\"sell\":7.65528},{\"date\":\"2026-12-04\",\"buy\":7.65405,\"sell\":7.65405},{\"date\":\"2026-12-05\",\"buy\":7.65405,\"sell\":7.65405},{\"date\":\"2026-12-06\",\"buy\":7.65405,\"sell\":7.65405}]}"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": "The USD rate was **almost flat** over the last week: it went from Q7.65281 on 11-27 to Q7.65405 today, up Q0.00124 (about 0.02%).\n\n| Date (2026) | Q per US$1 | Change from previous day |\n|---|---|---|\n| Fri 11-27 | 7.65281 | – |\n| Sat 11-28 | 7.65281 | 0.00000 |\n| Sun 11-29 | 7.65281 | 0.00000 |\n| Mon 11-30 | 7.64661 | -0.00620 |\n| Tue 12-01 | 7.64909 | +0.00248 |\n| Wed 12-02 | 7.65224 | +0.00315 |\n| Thu 12-03 | 7.65528 | +0.00304 |\n| Fri 12-04 (today) | 7.65405 | -0.00123 |\n\n- **Low:** Q7.64661 on Monday 11-30.\n- **High:** Q7.65528 on Thursday 12-03.\n- **Pattern:** the rate dipped on Monday, recovered over the next three days and eased slightly today.\n\nBanguat also returned entries for 12-05 and 12-06 (this weekend), both at Q7.65405. I left them out of the table because those dates haven't arrived yet."
+        },
+        {
+            "role": "user",
+            "content": "what is the current exchange rate for eur in guatemala"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "name": "mcp__banguat__get_rate",
+                    "class": "mcp",
+                    "preview": "{\"currency\":\"eur\"}",
+                    "input": "{\n  \"currency\": \"eur\"\n}",
+                    "output": "{\"currency\":24,\"currencyAlias\":\"EUR\",\"date\":\"2026-12-04\",\"buy\":1.0834,\"sell\":1.0835}"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": "The EUR figure is too low to be quetzales per euro, so I'm checking how Banguat quotes it."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "name": "Skill",
+                    "class": "skill",
+                    "preview": "{\"skill\":\"banguat:banguat-exchange-rates-mcp\"}",
+                    "input": "{\n  \"skill\": \"banguat:banguat-exchange-rates-mcp\"\n}",
+                    "output": "Launching skill: banguat:banguat-exchange-rates-mcp"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": "As of today, 2026-12-04, the euro is worth about **Q8.2924 (buy) and Q8.2932 (sell) per €1**.\n\nI calculated these figures, because Banguat quotes the euro in US dollars rather than quetzales:\n\n| | Banguat EUR rate (US$ per €1) | × USD rate (Q per US$1) | = Q per €1 |\n|---|---|---|---|\n| Buy | 1.0834 | 7.65405 | 8.2924 |\n| Sell | 1.0835 | 7.65405 | 8.2932 |\n\nBanguat's response doesn't state a unit. Reading the EUR value as US dollars per euro is an inference from the size of the published rates, as the Banguat connector's own guidance notes. Banks and exchange houses will also apply their own spread, so expect different prices at the counter."
+        }
+    ]
+}
