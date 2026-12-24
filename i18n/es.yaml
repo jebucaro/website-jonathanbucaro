@@ -191,7 +191,7 @@
   translation: 'Herramientas de código abierto que construí de principio a fin, y casos de estudio de sistemas en producción, generalizados a su arquitectura y decisiones. Cada uno es compacto a propósito: el mínimo de código que aún muestra cómo diseño, pruebo y entrego.'
 
 - id: sections_work_allWork
-  translation: 'Todo el Trabajo'
+  translation: 'Ver portafolio completo'
 
 # Section: Contact
 - id: sections_contact_title

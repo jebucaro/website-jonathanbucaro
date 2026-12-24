@@ -191,7 +191,7 @@
   translation: 'Open source tools I built end to end, and case studies of production systems, generalized to their architecture and decisions. Each one is compact on purpose: the least code that still shows how I design, test, and ship.'
 
 - id: sections_work_allWork
-  translation: 'All Work'
+  translation: 'View full portfolio'
 
 # Section: Contact
 - id: sections_contact_title
