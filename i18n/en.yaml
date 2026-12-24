@@ -185,10 +185,10 @@
 
 # Section: Work
 - id: sections_work_title
-  translation: 'Projects &amp; Case Studies'
+  translation: 'Projects, Case Studies &amp; Talks'
 
 - id: sections_work_description
-  translation: 'Open source tools I built end to end, and case studies of production systems, generalized to their architecture and decisions. Each one is compact on purpose: the least code that still shows how I design, test, and ship.'
+  translation: "Open source tools I built end to end, case studies of production systems told through their architecture and decisions, and talks I've given. Each one is compact on purpose: the least code that still shows how I design, test, and ship."
 
 - id: sections_work_allWork
   translation: 'View full portfolio'

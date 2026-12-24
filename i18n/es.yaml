@@ -185,10 +185,10 @@
 
 # Section: Work
 - id: sections_work_title
-  translation: 'Proyectos y Casos de Estudio'
+  translation: 'Proyectos, Casos de Estudio y Charlas'
 
 - id: sections_work_description
-  translation: 'Herramientas de código abierto que construí de principio a fin, y casos de estudio de sistemas en producción, generalizados a su arquitectura y decisiones. Cada uno es compacto a propósito: el mínimo de código que aún muestra cómo diseño, pruebo y entrego.'
+  translation: 'Herramientas de código abierto que construí de principio a fin, casos de estudio de sistemas en producción contados desde su arquitectura y decisiones, y charlas que he dado. Cada uno es compacto a propósito: el mínimo de código que aún muestra cómo diseño, pruebo y entrego.'
 
 - id: sections_work_allWork
   translation: 'Ver portafolio completo'
