@@ -5,7 +5,7 @@ slug: 'mcp-no-es-la-unica-respuesta'
 subtitle: 'Mi charla en .NET Conf GT 2026: una librería .NET con dos enfoques, un CLI con un skill y un servidor MCP, comparados con el mismo agente y las mismas preguntas.'
 description: 'Cuándo vale la pena un servidor MCP y cuándo un CLI con skills lo hace mejor, usando el tipo de cambio del Banco de Guatemala como laboratorio. De mi charla en .NET Conf GT 2026.'
 date: 2026-12-05T09:45:00-06:00
-draft: true
+draft: false
 image: 'images/cover.png'
 work-types: ['Talk']
 talk:

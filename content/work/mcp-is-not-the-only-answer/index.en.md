@@ -5,7 +5,7 @@ slug: 'mcp-is-not-the-only-answer'
 subtitle: 'My .NET Conf GT 2026 talk: one .NET library behind two doors, a CLI with a skill and an MCP server, compared with the same agent and the same questions.'
 description: "When an MCP server pays for itself and when a CLI with a skill does the job better, using Guatemala's central bank exchange rates as the lab. From my .NET Conf GT 2026 talk."
 date: 2026-12-05T09:45:00-06:00
-draft: true
+draft: false
 image: 'images/cover.png'
 work-types: ['Talk']
 talk:
