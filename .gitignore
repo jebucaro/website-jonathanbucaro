@@ -56,3 +56,8 @@ tmpclaude-*-cwd
 .impeccable/critique/
 .impeccable/hook.cache.json
 *:Zone.Identifier
+
+# Locally installed agent skills
+/.agents/
+/.claude/skills/
+/skills-lock.json
