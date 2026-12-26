@@ -402,6 +402,6 @@ Cerré la charla diciendo que nadie se quedó atrás, porque los scripts que ya 
 
 ---
 
-Foto de {{< extlink href="https://unsplash.com/@jmanalog?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Jay{{< /extlink >}} en {{< extlink href="https://unsplash.com/photos/shallow-focus-photo-of-pokeball-dkFJST9zZZo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
+Logo de portada de {{< extlink href="https://awscommunityday.gt/" >}}AWS Community Day Guatemala{{< /extlink >}}
 
 Pokémon y los nombres de los personajes de Pokémon son marcas registradas de Nintendo.
