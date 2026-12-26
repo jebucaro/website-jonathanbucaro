@@ -402,6 +402,6 @@ Which script are you going to convert first? Message me on {{< extlink href="htt
 
 ---
 
-Photo by {{< extlink href="https://unsplash.com/@jmanalog?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Jay{{< /extlink >}} on {{< extlink href="https://unsplash.com/photos/shallow-focus-photo-of-pokeball-dkFJST9zZZo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" >}}Unsplash{{< /extlink >}}
+Cover logo from {{< extlink href="https://awscommunityday.gt/" >}}AWS Community Day Guatemala{{< /extlink >}}
 
 Pokémon and Pokémon character names are trademarks of Nintendo.
