@@ -48,7 +48,7 @@ jobs:
 
             - run: pnpm install --frozen-lockfile && pnpm run build
 
-            - uses: FirebaseExtended/action-hosting-deploy@v0.11.0
+            - uses: FirebaseExtended/action-hosting-deploy@v0.12.0
               with:
                   repoToken: '${{ secrets.GITHUB_TOKEN }}'
                   firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_WEBSITE_JONATHANBUCARO }}'
